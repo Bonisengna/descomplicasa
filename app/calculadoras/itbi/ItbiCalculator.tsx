@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { NumberField } from "@/components/NumberField";
+import { firstUfmYear, portoAlegreItbi, yearInBrazil } from "@/lib/finance/itbi";
 import styles from "./itbi.module.css";
 
 type City =
@@ -34,7 +35,11 @@ const money = new Intl.NumberFormat("pt-BR", {
 const financingCities: City[] = ["poa", "sl", "sp"];
 const fgtsCities: City[] = ["poa", "sl"];
 
+const noSubscription = () => () => {};
+
 export function ItbiCalculator() {
+  // A página é gerada na publicação; o ano precisa vir do navegador para virar sozinho em janeiro.
+  const year = useSyncExternalStore(noSubscription, () => yearInBrazil(), () => firstUfmYear);
   const [city, setCity] = useState<City>("poa");
   const [baseValue, setBaseValue] = useState(300000);
   const [financed, setFinanced] = useState(240000);
@@ -47,17 +52,13 @@ export function ItbiCalculator() {
     const fgtsValue = Math.min(Math.max(fgts, 0), Math.max(base - finance, 0));
 
     if (city === "poa") {
-      const ufm2026 = 6.0411;
-      const reducedCap = 68000 * ufm2026;
-      const eligible = Math.min(finance + fgtsValue, reducedCap, base);
-      const regular = Math.max(base - eligible, 0);
+      const { reducedCap, ufmYear, ...estimate } = portoAlegreItbi(base, finance, fgtsValue, year);
       return {
-        tax: eligible * 0.005 + regular * 0.03,
-        reducedBase: eligible,
-        regularBase: regular,
+        ...estimate,
         hasSplit: true,
-        rule: "Porto Alegre: 0,5% sobre valores elegíveis financiados/FGTS, limitado a 68.000 UFM; 3% sobre o restante.",
+        rule: `Porto Alegre: 0,5% sobre valores elegíveis financiados/FGTS, limitado a 68.000 UFM (${money.format(reducedCap)} em ${ufmYear}); 3% sobre o restante.`,
         source: "Prefeitura de Porto Alegre",
+        sourceUrl: "https://prefeitura.poa.br/carta-de-servicos/imposto-sobre-transmissao-de-bens-imoveis-itbi",
       };
     }
 
@@ -162,7 +163,7 @@ export function ItbiCalculator() {
       rule: "Outro município: cálculo pela alíquota informada por você. Consulte a prefeitura para confirmar base de cálculo, benefícios, faixas e regras aplicáveis.",
       source: "Alíquota manual",
     };
-  }, [city, baseValue, financed, fgts, manualRate]);
+  }, [city, baseValue, financed, fgts, manualRate, year]);
 
   const showFinancing = financingCities.includes(city);
   const showFgts = fgtsCities.includes(city);
