@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { SacPriceExample } from "@/components/charts/SacPriceExample";
 import styles from "../minha-casa-minha-vida/mcmv.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/financiamento" },
-  title: "Financiamento imobiliário: guia completo para comprar imóvel | Descomplicasa",
+  title: "Financiamento imobiliário: guia completo para comprar imóvel",
   description:
     "Entenda como funciona o financiamento imobiliário, entrada, prazo, juros, CET, SAC e Price, análise de crédito, custos e etapas até a assinatura.",
 };
@@ -69,7 +70,7 @@ export default function FinancingGuidePage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Guia prático</span>
-              <h1>Financiamento imobiliário</h1>
+              <h1 data-titulo data-cota><span data-tinta>Financiamento imobiliário</span></h1>
               <p>Da entrada à assinatura: entenda o que realmente influencia a aprovação, a parcela e o custo total antes de assumir uma dívida de décadas.</p>
               <div className={styles.heroActions}>
                 <a className="button" href="/calculadoras/financiamento">Simular financiamento →</a>
@@ -103,7 +104,7 @@ export default function FinancingGuidePage() {
         <article className={styles.article}>
           <section id="como-funciona" className={styles.section}>
             <span className={styles.sectionNumber}>01</span>
-            <h2>Como funciona um financiamento imobiliário</h2>
+            <h2 data-cota><span data-tinta>Como funciona um financiamento imobiliário</span></h2>
             <p>Em vez de pagar todo o imóvel à vista, você usa recursos próprios para uma parte da compra e contrata o restante com uma instituição financeira. Depois, devolve esse dinheiro em prestações ao longo de vários anos, acrescido dos custos previstos no contrato.</p>
             <p>O banco não analisa somente você. Ele também avalia o imóvel que servirá de garantia, verifica documentos e define quanto está disposto a financiar naquela operação.</p>
 
@@ -116,7 +117,7 @@ export default function FinancingGuidePage() {
 
           <section id="entrada" className={styles.section}>
             <span className={styles.sectionNumber}>02</span>
-            <h2>Entrada: a parte que o banco não financia</h2>
+            <h2 data-cota><span data-tinta>Entrada: a parte que o banco não financia</span></h2>
             <p>A entrada é a diferença entre o custo da compra e o que efetivamente será financiado. Ela pode vir de dinheiro próprio, FGTS quando permitido e, em algumas operações, subsídios ou aportes públicos.</p>
             <p>Não trate a entrada como único gasto inicial. ITBI, registro, avaliação, mudança, eventuais reformas e outras despesas podem exigir caixa separado.</p>
 
@@ -128,7 +129,7 @@ export default function FinancingGuidePage() {
 
           <section id="aprovacao" className={styles.section}>
             <span className={styles.sectionNumber}>03</span>
-            <h2>O que influencia a aprovação</h2>
+            <h2 data-cota><span data-tinta>O que influencia a aprovação</span></h2>
             <p>A análise não é apenas uma conta de renda. A instituição verifica capacidade de pagamento, outras obrigações financeiras, documentação, prazo, valor solicitado e características da operação.</p>
 
             <ul className={styles.bullets}>
@@ -147,7 +148,7 @@ export default function FinancingGuidePage() {
 
           <section id="juros-cet" className={styles.section}>
             <span className={styles.sectionNumber}>04</span>
-            <h2>Taxa de juros não conta a história inteira</h2>
+            <h2 data-cota><span data-tinta>Taxa de juros não conta a história inteira</span></h2>
             <p>É comum comparar financiamento olhando apenas a taxa anunciada. Isso pode levar a uma escolha ruim, porque duas propostas com juros parecidos podem ter custos efetivos diferentes.</p>
 
             <div className={styles.tableWrap}>
@@ -170,7 +171,7 @@ export default function FinancingGuidePage() {
 
           <section id="sac-price" className={styles.section}>
             <span className={styles.sectionNumber}>05</span>
-            <h2>SAC x Price: como a dívida é amortizada</h2>
+            <h2 data-cota><span data-tinta>SAC x Price: como a dívida é amortizada</span></h2>
             <p>O sistema de amortização define como o principal e os juros são distribuídos ao longo das prestações. Isso muda a evolução da parcela e do saldo devedor.</p>
 
             <div className={styles.tableWrap}>
@@ -185,13 +186,15 @@ export default function FinancingGuidePage() {
               </table>
             </div>
 
+            <SacPriceExample />
+
             <p className={styles.smallNote}>Na vida real, seguros, índices de atualização e outras regras do contrato podem alterar o valor efetivamente cobrado em cada mês.</p>
             <a className="button" href="/calculadoras/financiamento">Comparar SAC e Price na calculadora →</a>
           </section>
 
           <section id="custos" className={styles.section}>
             <span className={styles.sectionNumber}>06</span>
-            <h2>O custo da compra não termina na prestação</h2>
+            <h2 data-cota><span data-tinta>O custo da compra não termina na prestação</span></h2>
             <p>Antes de decidir quanto financiar, monte uma visão completa dos custos da compra e dos custos mensais do imóvel.</p>
 
             <ul className={styles.bullets}>
@@ -206,7 +209,7 @@ export default function FinancingGuidePage() {
 
           <section id="etapas" className={styles.section}>
             <span className={styles.sectionNumber}>07</span>
-            <h2>Da simulação à assinatura</h2>
+            <h2 data-cota><span data-tinta>Da simulação à assinatura</span></h2>
             <div className={styles.reasonList}>
               <article><span>01</span><div><h3>Simulação</h3><p>Teste valor do imóvel, entrada, prazo e taxa para descobrir uma faixa de prestação compatível com seu orçamento.</p></div></article>
               <article><span>02</span><div><h3>Análise de crédito</h3><p>O banco avalia renda, compromissos existentes, cadastro e critérios internos para definir se e quanto pode financiar.</p></div></article>
@@ -218,7 +221,7 @@ export default function FinancingGuidePage() {
 
           <section id="comparar" className={styles.section}>
             <span className={styles.sectionNumber}>08</span>
-            <h2>Como comparar duas propostas de financiamento</h2>
+            <h2 data-cota><span data-tinta>Como comparar duas propostas de financiamento</span></h2>
             <p>Não compare apenas “qual banco deu a menor parcela”. Coloque as propostas lado a lado e verifique os mesmos elementos.</p>
 
             <div className={styles.tableWrap}>
@@ -244,7 +247,7 @@ export default function FinancingGuidePage() {
 
           <section className={styles.section}>
             <span className={styles.sectionNumber}>09</span>
-            <h2>Erros comuns antes de financiar</h2>
+            <h2 data-cota><span data-tinta>Erros comuns antes de financiar</span></h2>
             <ul className={styles.bullets}>
               <li>Escolher o imóvel antes de descobrir uma faixa de compra realmente sustentável.</li>
               <li>Usar toda a reserva financeira na entrada e ficar sem caixa para custos e imprevistos.</li>
@@ -258,7 +261,7 @@ export default function FinancingGuidePage() {
 
           <section id="faq" className={styles.section}>
             <span className={styles.sectionNumber}>10</span>
-            <h2>Perguntas frequentes</h2>
+            <h2 data-cota><span data-tinta>Perguntas frequentes</span></h2>
             <div className={styles.faq}>
               {faq.map((item) => (
                 <details key={item.question} className={styles.faqItem}>

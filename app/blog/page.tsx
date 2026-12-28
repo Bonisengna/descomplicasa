@@ -6,7 +6,7 @@ import styles from "./blog.module.css";
 import { mcmvArticles } from "@/lib/mcmv-articles";
 
 export const metadata: Metadata = {
-  title: "Blog | DescompliCAZA",
+  title: "Blog",
   description: "Conteúdo prático sobre financiamento, compra de imóveis, Minha Casa Minha Vida, documentos e planejamento financeiro.",
   alternates: { canonical: "/blog" },
 };
@@ -28,7 +28,7 @@ export default function BlogPage() {
       <section className={styles.hero}>
         <div className="container">
           <span className={styles.kicker}>Blog DescompliCAZA</span>
-          <h1>Comprar melhor começa por entender melhor.</h1>
+          <h1 data-titulo data-cota><span data-tinta>Comprar melhor começa por entender melhor.</span></h1>
           <p>Dados, explicações e decisões práticas para quem está planejando comprar um imóvel.</p>
         </div>
       </section>
@@ -38,7 +38,7 @@ export default function BlogPage() {
           <div className={styles.sectionHeading}>
             <div>
               <span className={styles.kicker}>Publicações</span>
-              <h2>Artigos recentes</h2>
+              <h2 data-cota><span data-tinta>Artigos recentes</span></h2>
             </div>
             <p>Conteúdo editorial e informativo, sempre com fontes indicadas quando usamos dados de mercado.</p>
           </div>
@@ -77,7 +77,7 @@ export default function BlogPage() {
         <div className={`container ${styles.toolsInner}`}>
           <div>
             <span className={styles.kicker}>Não fique só na teoria</span>
-            <h2>Use as ferramentas do DescompliCAZA.</h2>
+            <h2 data-cota><span data-tinta>Use as ferramentas do DescompliCAZA.</span></h2>
           </div>
           <div className={styles.toolLinks}>
             <a href="/calculadoras/entrada">Calculadora de entrada</a>

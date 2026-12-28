@@ -1,21 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BalanceChart } from "@/components/charts/BalanceChart";
+import { NumberField } from "@/components/NumberField";
+import type { SystemType } from "@/lib/finance/amortization";
+import { simulateExtraPayments, type Strategy } from "@/lib/finance/extra-payments";
 import styles from "./amortizacao.module.css";
-
-type SystemType = "sac" | "price";
-type Strategy = "term" | "payment";
-
-type ScheduleRow = {
-  month: number;
-  openingBalance: number;
-  interest: number;
-  amortization: number;
-  payment: number;
-  closingBalance: number;
-  annualApplied?: number;
-  fgtsApplied?: number;
-};
 
 const money = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -24,142 +14,6 @@ const money = new Intl.NumberFormat("pt-BR", {
 });
 
 const rowsPerPage = 12;
-
-function monthlyRateFromAnnual(percent: number) {
-  const annual = Math.max(percent, 0) / 100;
-  return annual === 0 ? 0 : Math.pow(1 + annual, 1 / 12) - 1;
-}
-
-function pricePayment(balance: number, months: number, rate: number) {
-  if (balance <= 0 || months <= 0) return 0;
-  if (rate === 0) return balance / months;
-  return (balance * rate) / (1 - Math.pow(1 + rate, -months));
-}
-
-function buildStandardSchedule(balance: number, months: number, rate: number, system: SystemType) {
-  const schedule: ScheduleRow[] = [];
-  if (balance <= 0 || months <= 0) return schedule;
-  let current = balance;
-
-  if (system === "price") {
-    const fixed = pricePayment(balance, months, rate);
-    for (let month = 1; month <= months && current > 0.005; month += 1) {
-      const openingBalance = current;
-      const interest = openingBalance * rate;
-      const amortization = month === months ? openingBalance : Math.min(Math.max(fixed - interest, 0), openingBalance);
-      const payment = interest + amortization;
-      current = Math.max(openingBalance - amortization, 0);
-      schedule.push({ month, openingBalance, interest, amortization, payment, closingBalance: current });
-    }
-    return schedule;
-  }
-
-  const constant = balance / months;
-  for (let month = 1; month <= months && current > 0.005; month += 1) {
-    const openingBalance = current;
-    const interest = openingBalance * rate;
-    const amortization = month === months ? openingBalance : Math.min(constant, openingBalance);
-    const payment = interest + amortization;
-    current = Math.max(openingBalance - amortization, 0);
-    schedule.push({ month, openingBalance, interest, amortization, payment, closingBalance: current });
-  }
-  return schedule;
-}
-
-function buildReducedTermSchedule(original: number, newBalance: number, months: number, rate: number, system: SystemType) {
-  const schedule: ScheduleRow[] = [];
-  if (newBalance <= 0) return schedule;
-  let current = newBalance;
-
-  if (system === "price") {
-    const originalPayment = pricePayment(original, months, rate);
-    for (let month = 1; month <= months && current > 0.005; month += 1) {
-      const openingBalance = current;
-      const interest = openingBalance * rate;
-      const amortization = Math.min(Math.max(originalPayment - interest, 0), openingBalance);
-      const payment = interest + amortization;
-      current = Math.max(openingBalance - amortization, 0);
-      schedule.push({ month, openingBalance, interest, amortization, payment, closingBalance: current });
-      if (amortization <= 0) break;
-    }
-    return schedule;
-  }
-
-  const originalAmortization = original / months;
-  for (let month = 1; month <= months && current > 0.005; month += 1) {
-    const openingBalance = current;
-    const interest = openingBalance * rate;
-    const amortization = Math.min(originalAmortization, openingBalance);
-    const payment = interest + amortization;
-    current = Math.max(openingBalance - amortization, 0);
-    schedule.push({ month, openingBalance, interest, amortization, payment, closingBalance: current });
-  }
-  return schedule;
-}
-
-function buildRecurringSchedule(
-  balance: number,
-  months: number,
-  rate: number,
-  system: SystemType,
-  strategy: Strategy,
-  annualExtra: number,
-  annualFirstMonth: number,
-  fgtsExtra: number,
-  fgtsFirstMonth: number,
-) {
-  const schedule: ScheduleRow[] = [];
-  if (balance <= 0) return schedule;
-
-  let current = balance;
-  const originalPayment = pricePayment(balance, months, rate);
-  const originalAmortization = balance / months;
-
-  for (let month = 1; month <= months && current > 0.005; month += 1) {
-    const openingBalance = current;
-    const interest = openingBalance * rate;
-    let amortization: number;
-
-    if (strategy === "payment") {
-      const remaining = Math.max(months - month + 1, 1);
-      amortization = system === "price"
-        ? Math.min(Math.max(pricePayment(openingBalance, remaining, rate) - interest, 0), openingBalance)
-        : Math.min(openingBalance / remaining, openingBalance);
-    } else {
-      amortization = system === "price"
-        ? Math.min(Math.max(originalPayment - interest, 0), openingBalance)
-        : Math.min(originalAmortization, openingBalance);
-    }
-
-    const payment = interest + amortization;
-    let closingBalance = Math.max(openingBalance - amortization, 0);
-    let annualApplied = 0;
-    let fgtsApplied = 0;
-
-    if (annualExtra > 0 && month >= annualFirstMonth && (month - annualFirstMonth) % 12 === 0 && closingBalance > 0) {
-      annualApplied = Math.min(annualExtra, closingBalance);
-      closingBalance -= annualApplied;
-    }
-
-    if (fgtsExtra > 0 && month >= fgtsFirstMonth && (month - fgtsFirstMonth) % 24 === 0 && closingBalance > 0) {
-      fgtsApplied = Math.min(fgtsExtra, closingBalance);
-      closingBalance -= fgtsApplied;
-    }
-
-    schedule.push({ month, openingBalance, interest, amortization, payment, closingBalance, annualApplied, fgtsApplied });
-    current = closingBalance;
-  }
-
-  return schedule;
-}
-
-function totalInterest(schedule: ScheduleRow[]) {
-  return schedule.reduce((sum, row) => sum + row.interest, 0);
-}
-
-function totalByKey(schedule: ScheduleRow[], key: "annualApplied" | "fgtsApplied") {
-  return schedule.reduce((sum, row) => sum + (row[key] ?? 0), 0);
-}
 
 function formatDuration(months: number) {
   if (months <= 0) return "Sem redução de prazo";
@@ -185,54 +39,16 @@ export function AmortizationSimulator() {
   const [firstFgtsMonth, setFirstFgtsMonth] = useState(24);
   const [tablePage, setTablePage] = useState(0);
 
-  const result = useMemo(() => {
-    const safeBalance = Math.max(balance, 0);
-    const safeMonths = Math.max(Math.round(remainingMonths), 1);
-    const rate = monthlyRateFromAnnual(annualRate);
-    const extra = Math.min(Math.max(extraPayment, 0), safeBalance);
-    const newBalance = Math.max(safeBalance - extra, 0);
-    const baseline = buildStandardSchedule(safeBalance, safeMonths, rate, system);
-
-    const hasRecurring = annualEnabled || fgtsEnabled;
-    const after = hasRecurring
-      ? buildRecurringSchedule(
-          newBalance,
-          safeMonths,
-          rate,
-          system,
-          strategy,
-          annualEnabled ? Math.max(annualExtra, 0) : 0,
-          Math.max(Math.min(Math.round(firstAnnualMonth), safeMonths), 1),
-          fgtsEnabled ? Math.max(fgtsExtra, 0) : 0,
-          Math.max(Math.min(Math.round(firstFgtsMonth), safeMonths), 1),
-        )
-      : strategy === "term"
-        ? buildReducedTermSchedule(safeBalance, newBalance, safeMonths, rate, system)
-        : buildStandardSchedule(newBalance, safeMonths, rate, system);
-
-    const baselineInterest = totalInterest(baseline);
-    const afterInterest = totalInterest(after);
-    const baselineFirstPayment = baseline[0]?.payment ?? 0;
-    const afterFirstPayment = after[0]?.payment ?? 0;
-
-    return {
-      safeBalance,
-      safeMonths,
-      extra,
-      newBalance,
-      baseline,
-      after,
-      baselineInterest,
-      afterInterest,
-      savedInterest: Math.max(baselineInterest - afterInterest, 0),
-      monthsSaved: Math.max(baseline.length - after.length, 0),
-      baselineFirstPayment,
-      afterFirstPayment,
-      paymentReduction: Math.max(baselineFirstPayment - afterFirstPayment, 0),
-      annualTotal: totalByKey(after, "annualApplied"),
-      fgtsTotal: totalByKey(after, "fgtsApplied"),
-    };
-  }, [balance, remainingMonths, annualRate, system, strategy, extraPayment, annualEnabled, annualExtra, firstAnnualMonth, fgtsEnabled, fgtsExtra, firstFgtsMonth]);
+  const result = useMemo(() => simulateExtraPayments({
+    balance,
+    months: remainingMonths,
+    annualRate,
+    system,
+    strategy,
+    extra: extraPayment,
+    annual: annualEnabled ? { amount: annualExtra, firstMonth: firstAnnualMonth } : undefined,
+    fgts: fgtsEnabled ? { amount: fgtsExtra, firstMonth: firstFgtsMonth } : undefined,
+  }), [balance, remainingMonths, annualRate, system, strategy, extraPayment, annualEnabled, annualExtra, firstAnnualMonth, fgtsEnabled, fgtsExtra, firstFgtsMonth]);
 
   const sliderMax = Math.max(Math.round(result.safeBalance / 1000) * 1000, 1000);
   const pageCount = Math.max(Math.ceil(result.baseline.length / rowsPerPage), 1);
@@ -247,9 +63,9 @@ export function AmortizationSimulator() {
           <div className={styles.cardHeading}><span>Seu financiamento hoje</span><h2>Monte o cenário atual.</h2></div>
 
           <div className={styles.fieldGrid}>
-            <label className={styles.field}><span>Saldo devedor atual</span><div className={styles.inputShell}><span>R$</span><input type="number" min="0" step="1000" value={balance} onChange={(e) => setBalance(Number(e.target.value))} /></div></label>
-            <label className={styles.field}><span>Prazo restante</span><div className={styles.inputShell}><input type="number" min="1" max="420" value={remainingMonths} onChange={(e) => setRemainingMonths(Math.max(Number(e.target.value), 1))} /><span>meses</span></div></label>
-            <label className={styles.field}><span>Taxa anual</span><div className={styles.inputShell}><input type="number" min="0" max="30" step="0.01" value={annualRate} onChange={(e) => setAnnualRate(Math.max(Number(e.target.value), 0))} /><span>% a.a.</span></div></label>
+            <div className={styles.wide}><NumberField label="Saldo devedor atual" value={balance} onChange={setBalance} min={1000} max={100000000} rangeMessage="Use um valor de R$ 1.000 a R$ 100 milhões." prefix="R$" money /></div>
+            <NumberField label="Prazo restante" value={remainingMonths} onChange={setRemainingMonths} min={1} max={420} rangeMessage="Use um prazo de 1 a 420 meses." suffix="meses" integer hint={formatDuration(remainingMonths)} />
+            <NumberField label="Taxa anual" value={annualRate} onChange={setAnnualRate} min={0} max={30} rangeMessage="Use uma taxa de 0% a 30% ao ano." suffix="% a.a." hint="Use a taxa efetiva do contrato." />
           </div>
 
           <fieldset className={styles.optionFieldset}>
@@ -261,7 +77,7 @@ export function AmortizationSimulator() {
           </fieldset>
 
           <div className={styles.aportBlock}>
-            <div className={styles.aportHeading}><div><span>Aporte extraordinário hoje</span><strong>{money.format(result.extra)}</strong></div><label><span>Digitar valor</span><input type="number" min="0" max={result.safeBalance} step="1000" value={extraPayment} onChange={(e) => setExtraPayment(Math.min(Math.max(Number(e.target.value), 0), result.safeBalance))} /></label></div>
+            <div className={styles.aportHeading}><div><span>Aporte extraordinário hoje</span><strong>{money.format(result.extra)}</strong></div><div className={styles.aportField}><NumberField label="Digitar valor" value={result.extra} onChange={setExtraPayment} min={0} max={result.safeBalance} rangeMessage="O aporte não pode ser maior que o saldo devedor." prefix="R$" money /></div></div>
             <input className={styles.range} type="range" min="0" max={sliderMax} step="1000" value={Math.min(result.extra, sliderMax)} onChange={(e) => setExtraPayment(Number(e.target.value))} aria-label="Aporte extraordinário hoje" />
             <div className={styles.rangeLabels}><span>R$ 0</span><span>{money.format(sliderMax)}</span></div>
           </div>
@@ -271,7 +87,7 @@ export function AmortizationSimulator() {
               <div><span>Aporte anual</span><strong>Use para 13º, bônus, PLR ou uma reserva que pretende aplicar uma vez por ano.</strong></div>
               <label className={styles.switchLabel}><input type="checkbox" checked={annualEnabled} onChange={(e) => { setAnnualEnabled(e.target.checked); setTablePage(0); }} /><span>{annualEnabled ? "Ativado" : "Ativar"}</span></label>
             </div>
-            {annualEnabled && <><div className={styles.annualFields}><label className={styles.field}><span>Valor por ano</span><div className={styles.inputShell}><span>R$</span><input type="number" min="0" step="1000" value={annualExtra} onChange={(e) => setAnnualExtra(Math.max(Number(e.target.value), 0))} /></div></label><label className={styles.field}><span>Primeiro aporte</span><div className={styles.inputShell}><input type="number" min="1" max={result.safeMonths} value={firstAnnualMonth} onChange={(e) => setFirstAnnualMonth(Math.max(Number(e.target.value), 1))} /><span>mês</span></div></label></div><p>O simulador reaplica esse valor a cada 12 meses a partir do mês escolhido.</p></>}
+            {annualEnabled && <><div className={styles.annualFields}><NumberField label="Valor por ano" value={annualExtra} onChange={setAnnualExtra} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money /><NumberField label="Primeiro aporte" value={Math.min(firstAnnualMonth, result.safeMonths)} onChange={setFirstAnnualMonth} min={1} max={result.safeMonths} rangeMessage={`Use um mês de 1 a ${result.safeMonths}.`} suffix="º mês" integer /></div><p>O simulador reaplica esse valor a cada 12 meses a partir do mês escolhido.</p></>}
           </div>
 
           <div className={styles.annualBlock}>
@@ -279,7 +95,7 @@ export function AmortizationSimulator() {
               <div><span>FGTS periódico</span><strong>Inclua o saldo que pretende usar para amortizar quando estiver elegível.</strong></div>
               <label className={styles.switchLabel}><input type="checkbox" checked={fgtsEnabled} onChange={(e) => { setFgtsEnabled(e.target.checked); setTablePage(0); }} /><span>{fgtsEnabled ? "Ativado" : "Ativar"}</span></label>
             </div>
-            {fgtsEnabled && <><div className={styles.annualFields}><label className={styles.field}><span>FGTS por utilização</span><div className={styles.inputShell}><span>R$</span><input type="number" min="0" step="1000" value={fgtsExtra} onChange={(e) => setFgtsExtra(Math.max(Number(e.target.value), 0))} /></div></label><label className={styles.field}><span>Primeira utilização</span><div className={styles.inputShell}><input type="number" min="1" max={result.safeMonths} value={firstFgtsMonth} onChange={(e) => setFirstFgtsMonth(Math.max(Number(e.target.value), 1))} /><span>mês</span></div></label></div><p>Para amortização ou liquidação, o modelo reaplica o FGTS a cada 24 meses. Elegibilidade, saldo disponível e regras do contrato precisam ser confirmados antes de cada uso.</p><a href="/guias/fgts">Consultar o guia de FGTS</a></>}
+            {fgtsEnabled && <><div className={styles.annualFields}><NumberField label="FGTS por utilização" value={fgtsExtra} onChange={setFgtsExtra} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money /><NumberField label="Primeira utilização" value={Math.min(firstFgtsMonth, result.safeMonths)} onChange={setFirstFgtsMonth} min={1} max={result.safeMonths} rangeMessage={`Use um mês de 1 a ${result.safeMonths}.`} suffix="º mês" integer /></div><p>Para amortização ou liquidação, o modelo reaplica o FGTS a cada 24 meses. Elegibilidade, saldo disponível e regras do contrato precisam ser confirmados antes de cada uso.</p><a href="/guias/fgts">Consultar o guia de FGTS</a></>}
           </div>
 
           <fieldset className={styles.optionFieldset}>
@@ -306,10 +122,14 @@ export function AmortizationSimulator() {
         </aside>
       </div>
 
+      <div className={`container ${styles.chartSection}`}>
+        <BalanceChart baseline={result.baseline} after={result.after} savedInterest={result.savedInterest} />
+      </div>
+
       <div className={`container ${styles.tableSection}`}>
-        <div className={styles.tableHeading}><div><span>Comparação mês a mês</span><h2>Veja o saldo antes e depois dos aportes.</h2></div><strong>{system.toUpperCase()} · {strategy === "term" ? "redução de prazo" : "redução de parcela"}</strong></div>
+        <div className={styles.tableHeading}><div><span>Comparação mês a mês</span><h2 data-cota><span data-tinta>Veja o saldo antes e depois dos aportes.</span></h2></div><strong>{system.toUpperCase()} · {strategy === "term" ? "redução de prazo" : "redução de parcela"}</strong></div>
         <div className={styles.tableCard}>
-          <div className={styles.tableScroll}><table><thead><tr><th>Mês</th><th>Saldo sem aportes</th><th>Saldo com estratégia</th><th>Parcela base</th><th>Parcela simulada</th><th>Aporte anual</th><th>FGTS</th></tr></thead><tbody>{baselineRows.map((row, index) => { const afterRow = result.after[start + index]; return <tr key={row.month}><td><strong>{row.month}</strong></td><td>{money.format(row.closingBalance)}</td><td>{money.format(afterRow?.closingBalance ?? 0)}</td><td>{money.format(row.payment)}</td><td>{money.format(afterRow?.payment ?? 0)}</td><td>{money.format(afterRow?.annualApplied ?? 0)}</td><td>{money.format(afterRow?.fgtsApplied ?? 0)}</td></tr>; })}</tbody></table></div>
+          <div className={styles.tableScroll} role="region" aria-label="Comparação mês a mês" tabIndex={0}><table><thead><tr><th>Mês</th><th>Saldo sem aportes</th><th>Saldo com estratégia</th><th>Parcela base</th><th>Parcela simulada</th><th>Aporte anual</th><th>FGTS</th></tr></thead><tbody>{baselineRows.map((row, index) => { const afterRow = result.after[start + index]; return <tr key={row.month}><td><strong>{row.month}</strong></td><td>{money.format(row.closingBalance)}</td><td>{money.format(afterRow?.closingBalance ?? 0)}</td><td>{money.format(row.payment)}</td><td>{money.format(afterRow?.payment ?? 0)}</td><td>{money.format(afterRow?.annualApplied ?? 0)}</td><td>{money.format(afterRow?.fgtsApplied ?? 0)}</td></tr>; })}</tbody></table></div>
           <div className={styles.pagination}><button type="button" disabled={safePage === 0} onClick={() => setTablePage((page) => Math.max(page - 1, 0))}>12 meses anteriores</button><span>Página {safePage + 1} de {pageCount}</span><button type="button" disabled={safePage >= pageCount - 1} onClick={() => setTablePage((page) => Math.min(page + 1, pageCount - 1))}>Próximos 12 meses</button></div>
         </div>
       </div>

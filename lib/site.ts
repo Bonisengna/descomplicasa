@@ -21,3 +21,11 @@ export const siteUrl = normalizeSiteUrl(
 export function absoluteUrl(pathname = "/"): string {
   return new URL(pathname, `${siteUrl}/`).toString();
 }
+
+/** Imagem mostrada quando um link do site é compartilhado. */
+export const socialImage = {
+  url: "/compartilhar.png",
+  width: 1200,
+  height: 630,
+  alt: "DescompliCAZA: vai comprar um imóvel? Calcule custos e entenda cada etapa.",
+};

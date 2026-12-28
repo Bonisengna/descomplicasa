@@ -4,7 +4,7 @@ import styles from "./mcmv.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/minha-casa-minha-vida" },
-  title: "Minha Casa Minha Vida 2026 | Descomplicasa",
+  title: "Minha Casa Minha Vida 2026",
   description: "Entenda as faixas de renda, subsídios, juros, limites de imóvel e como usar o FGTS no Minha Casa Minha Vida em 2026.",
 };
 
@@ -74,7 +74,7 @@ export default function McmvGuidePage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Guia atualizado para 2026</span>
-              <h1>Minha Casa Minha Vida</h1>
+              <h1 data-titulo data-cota><span data-tinta>Minha Casa Minha Vida</span></h1>
               <p>Juros menores, subsídios para algumas rendas e uso do FGTS. Veja como o programa funciona e quais limites valem hoje.</p>
               <div className={styles.heroActions}>
                 <a className="button" href="/calculadoras/financiamento">Simular financiamento →</a>
@@ -105,14 +105,14 @@ export default function McmvGuidePage() {
         <article className={styles.article}>
           <section id="o-que-e" className={styles.section}>
             <span className={styles.sectionNumber}>01</span>
-            <h2>O que é</h2>
+            <h2 data-cota><span data-tinta>O que é</span></h2>
             <p>O Minha Casa Minha Vida é o programa federal de habitação que reúne uma linha subsidiada para famílias da Faixa 1 e linhas de financiamento com incentivos para famílias com renda de até R$ 13 mil por mês.</p>
             <p>Na linha financiada, o contrato é feito diretamente com uma instituição financeira. O benefício pode aparecer na forma de juros menores e, para rendas de até R$ 5 mil, subsídio para reduzir a entrada ou o valor financiado.</p>
           </section>
 
           <section id="faixas" className={styles.section}>
             <span className={styles.sectionNumber}>02</span>
-            <h2>As 4 faixas de renda</h2>
+            <h2 data-cota><span data-tinta>As 4 faixas de renda</span></h2>
             <div className={styles.tableWrap}>
               <table>
                 <thead><tr><th>Faixa</th><th>Renda familiar bruta mensal</th><th>Juros nominais na linha financiada</th></tr></thead>
@@ -135,7 +135,7 @@ export default function McmvGuidePage() {
 
           <section id="subsidio" className={styles.section}>
             <span className={styles.sectionNumber}>03</span>
-            <h2>O que é o subsídio</h2>
+            <h2 data-cota><span data-tinta>O que é o subsídio</span></h2>
             <p>É um benefício que reduz o valor que a família precisa pagar ou financiar. Na linha financiada, famílias com renda de até R$ 5 mil podem receber desconto calculado conforme renda e local de moradia.</p>
             <div className={styles.callout}>
               <strong>Quanto pode chegar?</strong>
@@ -147,7 +147,7 @@ export default function McmvGuidePage() {
 
           <section id="fgts" className={styles.section}>
             <span className={styles.sectionNumber}>04</span>
-            <h2>Como usar o FGTS</h2>
+            <h2 data-cota><span data-tinta>Como usar o FGTS</span></h2>
             <p>O saldo do FGTS pode ajudar antes e depois da compra, desde que comprador, imóvel e financiamento se enquadrem nas regras.</p>
             <ul className={styles.bullets}>
               <li><strong>Entrada:</strong> usar o saldo para pagar parte do valor do imóvel.</li>
@@ -163,7 +163,7 @@ export default function McmvGuidePage() {
 
           <section id="comparacao" className={styles.section}>
             <span className={styles.sectionNumber}>05</span>
-            <h2>MCMV x financiamento tradicional</h2>
+            <h2 data-cota><span data-tinta>MCMV x financiamento tradicional</span></h2>
             <div className={styles.tableWrap}>
               <table>
                 <thead><tr><th></th><th>Minha Casa Minha Vida</th><th>Financiamento tradicional</th></tr></thead>
@@ -179,7 +179,7 @@ export default function McmvGuidePage() {
 
           <section id="quem-pode" className={styles.section}>
             <span className={styles.sectionNumber}>06</span>
-            <h2>Quem pode participar</h2>
+            <h2 data-cota><span data-tinta>Quem pode participar</span></h2>
             <ul className={styles.bullets}>
               <li>Famílias com renda bruta mensal de até R$ 13 mil nas áreas urbanas.</li>
               <li>Pessoas que atendam às regras sobre propriedade de outros imóveis e financiamentos habitacionais ativos.</li>
@@ -191,7 +191,7 @@ export default function McmvGuidePage() {
 
           <section id="faq" className={styles.section}>
             <span className={styles.sectionNumber}>07</span>
-            <h2>Perguntas frequentes</h2>
+            <h2 data-cota><span data-tinta>Perguntas frequentes</span></h2>
             <div className={styles.faq}>
               {faq.map((item) => (
                 <details key={item.question} className={styles.faqItem}>

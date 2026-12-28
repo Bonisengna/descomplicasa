@@ -46,7 +46,7 @@ function CatalogSection({ id, title, description, items, comingSoon }: CatalogSe
   return (
     <section className={styles.catalogSection} id={id} aria-labelledby={`${id}-titulo`}>
       <div className={styles.catalogHeading}>
-        <h2 id={`${id}-titulo`}>{title}</h2>
+        <h2 id={`${id}-titulo`} data-cota><span data-tinta>{title}</span></h2>
         <p>{description}</p>
       </div>
       <div>
@@ -79,7 +79,7 @@ export default function Home() {
           <div className={styles.introLayout}>
             <div>
               <div className={styles.heroIntro}>
-                <h1 id="hero-titulo">Vai comprar <span>um imóvel?</span></h1>
+                <h1 id="hero-titulo" data-titulo data-cota>Vai comprar <span className={styles.mask}><span>um imóvel?</span></span></h1>
                 <p data-intro-lead>Calcule custos, confira documentos e entenda cada etapa antes de fechar negócio.</p>
               </div>
               <div className={styles.actions}>
@@ -123,7 +123,7 @@ export default function Home() {
 
       <section className={styles.about} id="sobre" aria-labelledby="sobre-titulo">
         <div className={`container ${styles.aboutGrid}`}>
-          <h2 id="sobre-titulo">Sobre o DescompliCAZA</h2>
+          <h2 id="sobre-titulo" data-cota><span data-tinta>Sobre o DescompliCAZA</span></h2>
           <div>
             <p>Reunimos ferramentas e orientações para ajudar você a planejar a compra do seu imóvel, dos primeiros cálculos até a documentação.</p>
             <p className={styles.disclaimer}>O conteúdo tem caráter informativo e não substitui análise jurídica, registral, bancária ou técnica quando necessária.</p>

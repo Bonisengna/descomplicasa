@@ -4,7 +4,7 @@ import styles from "../minha-casa-minha-vida/mcmv.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/fgts" },
-  title: "FGTS na compra do imóvel: regras, app e Saque-Aniversário | Descomplicasa",
+  title: "FGTS na compra do imóvel: regras, app e Saque-Aniversário",
   description:
     "Veja como usar o FGTS na compra do imóvel, como consultar saldo e autorizar bancos no App FGTS e entenda o impacto do Saque-Aniversário e da antecipação.",
 };
@@ -61,7 +61,7 @@ export default function FgtsGuidePage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Guia prático</span>
-              <h1>FGTS na compra do imóvel</h1>
+              <h1 data-titulo data-cota><span data-tinta>FGTS na compra do imóvel</span></h1>
               <p>Consulte o saldo, confira se ele está livre, autorize o banco e entenda as regras antes de contar com o FGTS na entrada.</p>
             </div>
 
@@ -90,7 +90,7 @@ export default function FgtsGuidePage() {
         <article className={styles.article}>
           <section id="para-que-usar" className={styles.section}>
             <span className={styles.sectionNumber}>01</span>
-            <h2>Para que o FGTS pode ser usado na moradia</h2>
+            <h2 data-cota><span data-tinta>Para que o FGTS pode ser usado na moradia</span></h2>
             <p>O FGTS possui uma modalidade específica para moradia própria. Quando as regras são atendidas, o trabalhador pode usar recursos da conta vinculada em diferentes momentos da compra e do financiamento.</p>
 
             <ul className={styles.bullets}>
@@ -103,7 +103,7 @@ export default function FgtsGuidePage() {
 
           <section id="requisitos" className={styles.section}>
             <span className={styles.sectionNumber}>02</span>
-            <h2>Requisitos básicos do trabalhador</h2>
+            <h2 data-cota><span data-tinta>Requisitos básicos do trabalhador</span></h2>
             <p>O banco faz a verificação completa no momento da operação. Entre os principais requisitos informados pelo FGTS estão:</p>
 
             <ul className={styles.bullets}>
@@ -121,7 +121,7 @@ export default function FgtsGuidePage() {
 
           <section id="app" className={styles.section}>
             <span className={styles.sectionNumber}>03</span>
-            <h2>Comece pelo App FGTS</h2>
+            <h2 data-cota><span data-tinta>Comece pelo App FGTS</span></h2>
             <p>O aplicativo oficial da CAIXA permite consultar saldo e extrato, acompanhar depósitos, verificar a sistemática de saque, solicitar movimentações e conceder autorizações a instituições financeiras.</p>
 
             <div className={styles.limitGrid}>
@@ -138,7 +138,7 @@ export default function FgtsGuidePage() {
 
           <section id="autorizar" className={styles.section}>
             <span className={styles.sectionNumber}>04</span>
-            <h2>Como liberar a consulta do FGTS para o banco</h2>
+            <h2 data-cota><span data-tinta>Como liberar a consulta do FGTS para o banco</span></h2>
             <p>Quando a instituição precisar consultar suas informações do FGTS para uma operação de moradia, a autorização pode ser feita pelo App FGTS. A nomenclatura dos menus pode mudar com atualizações do aplicativo, mas o caminho normalmente fica na área de autorizações.</p>
 
             <div className={styles.reasonList}>
@@ -157,7 +157,7 @@ export default function FgtsGuidePage() {
 
           <section id="saque-aniversario" className={styles.section}>
             <span className={styles.sectionNumber}>05</span>
-            <h2>Saque-Aniversário impede comprar imóvel?</h2>
+            <h2 data-cota><span data-tinta>Saque-Aniversário impede comprar imóvel?</span></h2>
 
             <div className={styles.callout}>
               <strong>Não.</strong>
@@ -180,7 +180,7 @@ export default function FgtsGuidePage() {
 
           <section id="antecipacao" className={styles.section}>
             <span className={styles.sectionNumber}>06</span>
-            <h2>O cuidado principal: antecipação do Saque-Aniversário</h2>
+            <h2 data-cota><span data-tinta>O cuidado principal: antecipação do Saque-Aniversário</span></h2>
             <p>Na antecipação, você contrata um empréstimo e oferece direitos futuros do Saque-Aniversário como garantia. Para garantir esse crédito, parte do saldo das contas do FGTS é bloqueada.</p>
 
             <div className={styles.callout}>
@@ -198,7 +198,7 @@ export default function FgtsGuidePage() {
 
           <section id="antes-de-simular" className={styles.section}>
             <span className={styles.sectionNumber}>07</span>
-            <h2>Checklist rápido antes de simular o imóvel</h2>
+            <h2 data-cota><span data-tinta>Checklist rápido antes de simular o imóvel</span></h2>
             <ul className={styles.bullets}>
               <li>Abra o App FGTS e confira o saldo total.</li>
               <li>Veja o extrato e confirme se os depósitos do empregador estão entrando.</li>
@@ -221,7 +221,7 @@ export default function FgtsGuidePage() {
 
           <section id="faq" className={styles.section}>
             <span className={styles.sectionNumber}>08</span>
-            <h2>Perguntas frequentes</h2>
+            <h2 data-cota><span data-tinta>Perguntas frequentes</span></h2>
             <div className={styles.faq}>
               {faq.map((item) => (
                 <details key={item.question} className={styles.faqItem}>

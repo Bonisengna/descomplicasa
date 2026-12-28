@@ -4,7 +4,7 @@ import styles from "../minha-casa-minha-vida/mcmv.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/escritura" },
-  title: "Escritura de imóvel: quando é necessária e quanto custa | DescompliCAZA",
+  title: "Escritura de imóvel: quando é necessária e quanto custa",
   description:
     "Entenda quando a escritura pública é necessária, quando o contrato de financiamento pode substituí-la, diferença para registro, custos, documentos e etapas da compra.",
 };
@@ -61,7 +61,7 @@ export default function EscrituraGuidePage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Guia prático</span>
-              <h1>Escritura de imóvel sem confundir com registro</h1>
+              <h1 data-titulo data-cota><span data-tinta>Escritura de imóvel sem confundir com registro</span></h1>
               <p>Entenda quando a escritura pública é necessária, quando o contrato de financiamento pode cumprir essa função e qual etapa realmente coloca o imóvel no seu nome.</p>
             </div>
 
@@ -91,7 +91,7 @@ export default function EscrituraGuidePage() {
         <article className={styles.article}>
           <section id="o-que-e" className={styles.section}>
             <span className={styles.sectionNumber}>01</span>
-            <h2>O que é uma escritura pública</h2>
+            <h2 data-cota><span data-tinta>O que é uma escritura pública</span></h2>
             <p>A escritura pública é um instrumento formal elaborado por tabelião para documentar determinados negócios jurídicos. Em uma compra e venda de imóvel, ela registra as declarações das partes e as condições essenciais da operação quando a lei exige ou quando as partes optam por essa forma.</p>
             <p>Ela é diferente de contrato particular, promessa de compra e venda e registro imobiliário. Cada documento cumpre uma função própria dentro da jornada da compra.</p>
 
@@ -103,7 +103,7 @@ export default function EscrituraGuidePage() {
 
           <section id="quando" className={styles.section}>
             <span className={styles.sectionNumber}>02</span>
-            <h2>Quando a escritura pública é necessária</h2>
+            <h2 data-cota><span data-tinta>Quando a escritura pública é necessária</span></h2>
             <p>O art. 108 do Código Civil estabelece que, salvo quando a lei dispuser de modo diferente, a escritura pública é essencial para negócios que constituam, transfiram, modifiquem ou renunciem direitos reais sobre imóveis cujo valor ultrapasse trinta vezes o maior salário mínimo vigente no País.</p>
             <p>Essa regra possui exceções legais importantes. Por isso, não é seguro transformar o art. 108 em uma fórmula do tipo “acima de X sempre escritura, abaixo de X nunca escritura”. O tipo de negócio e a legislação específica precisam ser considerados.</p>
 
@@ -115,7 +115,7 @@ export default function EscrituraGuidePage() {
 
           <section id="financiamento" className={styles.section}>
             <span className={styles.sectionNumber}>03</span>
-            <h2>Imóvel financiado: preciso fazer escritura separada?</h2>
+            <h2 data-cota><span data-tinta>Imóvel financiado: preciso fazer escritura separada?</span></h2>
             <p>Muitas vezes, não. A Lei 9.514/1997 permite que os atos e contratos abrangidos por ela sejam celebrados por instrumento particular com efeitos de escritura pública. Isso é especialmente relevante nas operações com alienação fiduciária, estrutura muito utilizada no financiamento imobiliário.</p>
             <p>Na prática, o contrato assinado com a instituição financeira pode reunir compra e venda, financiamento e garantia em um único título apto a ser apresentado ao Registro de Imóveis.</p>
 
@@ -133,7 +133,7 @@ export default function EscrituraGuidePage() {
 
           <section id="registro" className={styles.section}>
             <span className={styles.sectionNumber}>04</span>
-            <h2>Escritura e registro não são a mesma coisa</h2>
+            <h2 data-cota><span data-tinta>Escritura e registro não são a mesma coisa</span></h2>
             <p>Essa é uma das confusões mais comuns na compra de imóvel. A escritura pública, quando necessária, é o título que formaliza o negócio. O contrato bancário com efeitos de escritura pública pode exercer função semelhante em uma compra financiada.</p>
             <p>Já o Registro de Imóveis é a etapa que produz a transferência da propriedade. O art. 1.245 do Código Civil determina que a propriedade entre vivos se transfere mediante o registro do título translativo.</p>
 
@@ -146,7 +146,7 @@ export default function EscrituraGuidePage() {
 
           <section id="custos" className={styles.section}>
             <span className={styles.sectionNumber}>05</span>
-            <h2>Quanto custa a escritura</h2>
+            <h2 data-cota><span data-tinta>Quanto custa a escritura</span></h2>
             <p>Não existe um preço nacional único para escritura. A Lei 10.169/2000 estabelece normas gerais e determina que os Estados e o Distrito Federal fixem os valores dos emolumentos dos serviços notariais e de registro.</p>
             <p>As tabelas normalmente organizam os atos por natureza e por faixas de valor. Por isso, dois imóveis de mesmo preço em Estados diferentes podem gerar custos cartorários diferentes.</p>
 
@@ -169,7 +169,7 @@ export default function EscrituraGuidePage() {
 
           <section id="documentos" className={styles.section}>
             <span className={styles.sectionNumber}>06</span>
-            <h2>Quais documentos podem ser pedidos</h2>
+            <h2 data-cota><span data-tinta>Quais documentos podem ser pedidos</span></h2>
             <p>A lista exata depende do negócio, do estado civil das partes, do imóvel e das exigências da serventia. Por isso, use esta relação apenas como preparação inicial e confirme a lista definitiva antes de comparecer ao cartório.</p>
 
             <ul className={styles.bullets}>
@@ -184,7 +184,7 @@ export default function EscrituraGuidePage() {
 
           <section id="etapas" className={styles.section}>
             <span className={styles.sectionNumber}>07</span>
-            <h2>Da negociação ao imóvel no seu nome</h2>
+            <h2 data-cota><span data-tinta>Da negociação ao imóvel no seu nome</span></h2>
             <p>A sequência pode variar conforme compra à vista, financiamento e regras locais, mas esta visão ajuda a entender onde a escritura se encaixa.</p>
 
             <div className={styles.reasonList}>
@@ -198,7 +198,7 @@ export default function EscrituraGuidePage() {
 
           <section id="erros" className={styles.section}>
             <span className={styles.sectionNumber}>08</span>
-            <h2>4 erros comuns sobre escritura</h2>
+            <h2 data-cota><span data-tinta>4 erros comuns sobre escritura</span></h2>
             <div className={styles.reasonList}>
               <article><span>01</span><div><h3>Confundir escritura com registro</h3><p>Sair do Tabelionato de Notas com uma escritura não significa que a matrícula já foi atualizada para o comprador.</p></div></article>
               <article><span>02</span><div><h3>Reservar um “percentual padrão” para escritura</h3><p>Emolumentos dependem da tabela estadual e do ato praticado.</p></div></article>
@@ -209,7 +209,7 @@ export default function EscrituraGuidePage() {
 
           <section id="faq" className={styles.section}>
             <span className={styles.sectionNumber}>09</span>
-            <h2>Perguntas frequentes</h2>
+            <h2 data-cota><span data-tinta>Perguntas frequentes</span></h2>
             <div className={styles.faq}>
               {faq.map((item) => (
                 <details className={styles.faqItem} key={item.question}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { NumberField } from "@/components/NumberField";
 import styles from "./entrada.module.css";
 
 const brl = new Intl.NumberFormat("pt-BR", {
@@ -9,34 +10,19 @@ const brl = new Intl.NumberFormat("pt-BR", {
   maximumFractionDigits: 0,
 });
 
-function formatMoneyInput(value: number) {
-  return brl.format(value);
-}
-
-function normalizeMoneyInput(value: string) {
-  const digits = value.replace(/\D/g, "");
-  if (!digits) return "";
-  return brl.format(Number(digits));
-}
-
-function moneyValue(value: string) {
-  const digits = value.replace(/\D/g, "");
-  return digits ? Number(digits) : 0;
-}
-
 export function EntryCalculator() {
-  const [propertyValue, setPropertyValue] = useState(formatMoneyInput(300000));
-  const [ownResources, setOwnResources] = useState(formatMoneyInput(20000));
-  const [fgts, setFgts] = useState(formatMoneyInput(15000));
-  const [subsidy, setSubsidy] = useState(formatMoneyInput(30000));
-  const [estimatedFinancing, setEstimatedFinancing] = useState("");
+  const [propertyValue, setPropertyValue] = useState(300000);
+  const [ownResources, setOwnResources] = useState(20000);
+  const [fgts, setFgts] = useState(15000);
+  const [subsidy, setSubsidy] = useState(30000);
+  const [estimatedFinancing, setEstimatedFinancing] = useState(0);
 
   const result = useMemo(() => {
-    const property = moneyValue(propertyValue);
-    const own = moneyValue(ownResources);
-    const fgtsValue = moneyValue(fgts);
-    const subsidyValue = moneyValue(subsidy);
-    const financing = moneyValue(estimatedFinancing);
+    const property = propertyValue;
+    const own = ownResources;
+    const fgtsValue = fgts;
+    const subsidyValue = subsidy;
+    const financing = estimatedFinancing;
 
     const entryAvailable = own + fgtsValue + subsidyValue;
     const financingNeeded = Math.max(property - entryAvailable, 0);
@@ -64,6 +50,12 @@ export function EntryCalculator() {
 
   const hasProperty = result.property > 0;
   const covered = hasProperty && result.missing === 0;
+  const parts = [
+    { name: "Recursos próprios", amount: result.own, color: "var(--chart-amortizacao)" },
+    { name: "FGTS", amount: result.fgtsValue, color: "var(--chart-juros)" },
+    { name: "Subsídio", amount: result.subsidyValue, color: "var(--chart-price)" },
+    { name: "Financiamento", amount: result.financing, color: "var(--chart-outros)" },
+  ].filter((part) => part.amount > 0);
   const monthly12 = result.missing / 12;
   const monthly24 = result.missing / 24;
   const monthly36 = result.missing / 36;
@@ -80,49 +72,13 @@ export function EntryCalculator() {
             </div>
 
             <div className={styles.fields}>
-              <label className={styles.field}>
-                <span>Valor do imóvel</span>
-                <input
-                  inputMode="numeric"
-                  value={propertyValue}
-                  onChange={(event) => setPropertyValue(normalizeMoneyInput(event.target.value))}
-                  aria-label="Valor do imóvel"
-                />
-                <small>Preço que você pretende pagar pelo imóvel.</small>
-              </label>
+              <NumberField label="Valor do imóvel" value={propertyValue} onChange={setPropertyValue} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money hint="Preço que você pretende pagar pelo imóvel." />
 
-              <label className={styles.field}>
-                <span>Recursos próprios</span>
-                <input
-                  inputMode="numeric"
-                  value={ownResources}
-                  onChange={(event) => setOwnResources(normalizeMoneyInput(event.target.value))}
-                  aria-label="Recursos próprios"
-                />
-                <small>Dinheiro que você pretende usar na entrada.</small>
-              </label>
+              <NumberField label="Recursos próprios" value={ownResources} onChange={setOwnResources} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money hint="Dinheiro que você pretende usar na entrada." />
 
-              <label className={styles.field}>
-                <span>FGTS disponível</span>
-                <input
-                  inputMode="numeric"
-                  value={fgts}
-                  onChange={(event) => setFgts(normalizeMoneyInput(event.target.value))}
-                  aria-label="FGTS disponível"
-                />
-                <small>Considere apenas o saldo que pode ser usado na operação.</small>
-              </label>
+              <NumberField label="FGTS disponível" value={fgts} onChange={setFgts} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money hint="Considere apenas o saldo que pode ser usado na operação." />
 
-              <label className={styles.field}>
-                <span>Subsídio estimado</span>
-                <input
-                  inputMode="numeric"
-                  value={subsidy}
-                  onChange={(event) => setSubsidy(normalizeMoneyInput(event.target.value))}
-                  aria-label="Subsídio estimado"
-                />
-                <small>Se não houver subsídio, informe zero.</small>
-              </label>
+              <NumberField label="Subsídio estimado" value={subsidy} onChange={setSubsidy} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money hint="Se não houver subsídio, informe zero." />
 
               <div className={`${styles.financingPrompt} ${styles.fullField}`}>
                 <div>
@@ -133,17 +89,7 @@ export function EntryCalculator() {
                 <a href="/calculadoras/financiamento">Ainda não sabe? Simule um cenário</a>
               </div>
 
-              <label className={`${styles.field} ${styles.fullField}`}>
-                <span>Financiamento aprovado ou estimado</span>
-                <input
-                  inputMode="numeric"
-                  value={estimatedFinancing}
-                  placeholder="Ex.: R$ 235.000"
-                  onChange={(event) => setEstimatedFinancing(normalizeMoneyInput(event.target.value))}
-                  aria-label="Financiamento aprovado ou estimado"
-                />
-                <small>Se você ainda não passou por análise bancária, trate este valor apenas como uma hipótese de planejamento.</small>
-              </label>
+              <div className={styles.fullField}><NumberField label="Financiamento aprovado ou estimado" value={estimatedFinancing} onChange={setEstimatedFinancing} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money placeholder="Ex.: 235.000" hint="Se você ainda não passou por análise bancária, trate este valor apenas como uma hipótese de planejamento." /></div>
             </div>
 
             <div className={styles.helperLinks}>
@@ -184,7 +130,8 @@ export function EntryCalculator() {
                 <strong>{hasProperty ? `${result.coverage.toFixed(0)}%` : "0%"}</strong>
               </div>
               <div className={styles.progressTrack} aria-hidden="true">
-                <span style={{ width: `${result.coverage}%` }} />
+                {parts.map((part) => <span key={part.name} style={{ flexGrow: part.amount, background: part.color }} />)}
+                {result.missing > 0 && <span className={styles.missing} style={{ flexGrow: result.missing }} />}
               </div>
             </div>
 
@@ -199,7 +146,7 @@ export function EntryCalculator() {
               </div>
               <div>
                 <dt>Entrada sobre o imóvel</dt>
-                <dd>{hasProperty ? `${result.entryPercent.toFixed(1)}%` : "0%"}</dd>
+                <dd>{hasProperty ? `${result.entryPercent.toFixed(1).replace(".", ",")}%` : "0%"}</dd>
               </div>
               <div>
                 <dt>Financiamento necessário após a entrada</dt>
@@ -228,10 +175,9 @@ export function EntryCalculator() {
             ) : null}
 
             <div className={styles.breakdown}>
-              <span>Composição da entrada</span>
-              <div><small>Recursos próprios</small><strong>{brl.format(result.own)}</strong></div>
-              <div><small>FGTS</small><strong>{brl.format(result.fgtsValue)}</strong></div>
-              <div><small>Subsídio</small><strong>{brl.format(result.subsidyValue)}</strong></div>
+              <span>De onde vem o dinheiro</span>
+              {parts.map((part) => <div key={part.name}><small><i style={{ background: part.color }} />{part.name}</small><strong>{brl.format(part.amount)}</strong></div>)}
+              {result.missing > 0 && <div><small><i className={styles.missing} />Ainda falta</small><strong>{brl.format(result.missing)}</strong></div>}
             </div>
 
             <a className="button" href="/calculadoras/financiamento">Simular financiamento</a>

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
-
 .brand-wordmark {
   display: inline-flex;
   align-items: baseline;
@@ -10,7 +8,7 @@
 }
 
 .brand-descompli {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-weight: 800;
   letter-spacing: -.045em;
   color: var(--graphite);
@@ -18,7 +16,7 @@
 
 .brand-caza {
   margin-left: 2px;
-  font-family: "DM Serif Display", Georgia, serif;
+  font-family: var(--fonte-marca), Georgia, serif;
   font-weight: 400;
   letter-spacing: -.02em;
   color: var(--green);
@@ -39,7 +37,7 @@
 .brand-inline::before,
 .footer-brand::before {
   content: "Descompli";
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-weight: 800;
   letter-spacing: -.04em;
 }
@@ -48,7 +46,7 @@
 .footer-brand::after {
   content: "CAZA";
   margin-left: 2px;
-  font-family: "DM Serif Display", Georgia, serif;
+  font-family: var(--fonte-marca), Georgia, serif;
   font-weight: 400;
   letter-spacing: -.02em;
 }

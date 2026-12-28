@@ -12,9 +12,10 @@
   gap: 9px;
   margin-bottom: 38px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 13px;
 }
 
+.breadcrumb a { padding-block: 12px; margin-block: -12px; }
 .breadcrumb a:hover { color: var(--green); }
 .breadcrumb strong { color: var(--graphite); font-weight: 600; }
 
@@ -30,12 +31,12 @@
 .heroChart {
   position: absolute;
   z-index: -1;
-  inset-block-start: 30px;
+  inset-block-start: 6px;
   inset-inline-end: 0;
   width: min(41%, 400px);
   height: clamp(112px, 14vw, 164px);
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(15, minmax(0, 1fr));
   align-items: end;
   gap: clamp(4px, 1vw, 12px);
   padding-inline: 3%;
@@ -44,16 +45,16 @@
     color-mix(in srgb, var(--green) 10%, transparent) 0 1px,
     transparent 1px 25%
   );
-  opacity: .72;
   pointer-events: none;
 }
 
 .heroChart > span {
   border-radius: 5px 5px 0 0;
   background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--green) 8%, transparent),
-    color-mix(in srgb, var(--green) 28%, transparent)
+    to bottom,
+    color-mix(in srgb, var(--chart-juros) 46%, transparent) 0 var(--juros),
+    transparent var(--juros) calc(var(--juros) + 2px),
+    color-mix(in srgb, var(--chart-amortizacao) 42%, transparent) calc(var(--juros) + 2px)
   );
   transform-origin: bottom;
 }
@@ -69,18 +70,17 @@
   to { opacity: 1; transform: scaleY(1); }
 }
 
-@media (max-width: 900px) {
-  .heroChart {
-    width: 44%;
-    opacity: .36;
-  }
+.heroChart::after {
+  content: "Exemplo: juros e amortização na SAC, em 30 anos";
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  color: var(--gray);
+  font-size: 12px;
+  text-align: center;
 }
 
-@media (max-width: 620px) {
-  .heroChart {
-    width: 57%;
-    opacity: .27;
-  }
+@media (max-width: 900px) {
+  .heroChart { display: none; }
 }
 
 .kicker {
@@ -94,7 +94,7 @@
 
 .hero h1,
 .explainer h2 {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   letter-spacing: -.05em;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .hero p {
-  max-width: 720px;
+  max-width: 60ch;
   margin: 0;
   color: #45504b;
   font-size: 17px;
@@ -124,12 +124,12 @@
   display: block;
   margin-bottom: 8px;
   color: var(--green-dark);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 14px;
 }
 
 .heroNote p {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--gray);
 }
@@ -168,14 +168,14 @@
 
 .cardHeading span {
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .06em;
 }
 
 .cardHeading strong {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 16px;
 }
 
@@ -185,62 +185,13 @@
   gap: 22px 18px;
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.primaryResult strong[data-pending="true"] {
+  color: #a32f2f;
+  font-size: 28px;
+  animation: none;
 }
 
-.field > span,
-.systemFieldset legend {
-  color: #303b36;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.field small {
-  color: var(--gray);
-  font-size: 10px;
-  line-height: 1.45;
-}
-
-.inputShell {
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-  border: 1px solid #cfddd3;
-  border-radius: 12px;
-  background: #fff;
-  transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-.inputShell:focus-within {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(22, 128, 58, .09);
-}
-
-.inputShell span {
-  color: var(--gray);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.inputShell input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--graphite);
-  font-family: "Manrope", sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.inputError { border-color: #c84545; }
+.quickResult { display: none; }
 
 .systemFieldset {
   margin: 28px 0 0;
@@ -248,7 +199,7 @@
   border: 0;
 }
 
-.systemFieldset legend { margin-bottom: 10px; }
+.systemFieldset legend { margin-bottom: 10px; color: #303b36; font-size: 14px; font-weight: 600; }
 
 .systemOptions {
   display: grid;
@@ -279,13 +230,13 @@
 }
 
 .systemOptions strong {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 14px;
 }
 
 .systemOptions small {
   color: var(--gray);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .activeSystem {
@@ -294,12 +245,13 @@
 }
 
 .resetButton {
-  margin-top: 22px;
+  min-height: 44px;
+  margin-top: 14px;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--green-dark);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -315,7 +267,7 @@
 
 .resultTopline span {
   color: var(--gray);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -326,7 +278,7 @@
   border-radius: 999px;
   background: var(--green-soft);
   color: var(--green-dark);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .primaryResult {
@@ -338,23 +290,56 @@
   display: block;
   margin-bottom: 7px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .primaryResult strong {
   display: block;
   color: var(--green);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: clamp(32px, 4vw, 44px);
   line-height: 1;
   letter-spacing: -.05em;
 }
 
+.primaryResult strong {
+  width: fit-content;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primaryResult strong { animation: resultado-acende .7s ease-out; }
+}
+
+@keyframes resultado-acende {
+  from { background: #cfebd7; box-shadow: 0 0 0 8px #cfebd7; }
+  to { background: transparent; box-shadow: 0 0 0 8px transparent; }
+}
+
+.rateType {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+
+.rateType label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.rateType input { accent-color: var(--green); }
+
 .primaryResult small {
   display: block;
   margin-top: 10px;
   color: #45504b;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .resultList { margin: 20px 0 0; }
@@ -369,13 +354,13 @@
 
 .resultList dt {
   color: var(--gray);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .resultList dd {
   margin: 0;
   text-align: right;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -395,7 +380,7 @@
 
 .compositionHeading {
   align-items: center;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .compositionHeading strong { color: var(--green-dark); }
@@ -417,13 +402,13 @@
 
 .compositionLegend {
   color: var(--gray);
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .resultNote {
   margin: 18px 0 0;
   color: var(--gray);
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -461,14 +446,14 @@
 
 .explainerCards h3 {
   margin: 0 0 9px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 18px;
 }
 
 .explainerCards p {
   margin: 0;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -478,11 +463,12 @@
 }
 
 .disclaimerSection p {
+  max-width: 56ch;
   margin: 0;
   padding-top: 25px;
   border-top: 1px solid var(--border);
   color: var(--gray);
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -495,12 +481,30 @@
 
   .heroGrid { gap: 28px; }
   .calculatorGrid { gap: 18px; }
-  .resultCard { position: static; }
+  .resultCard { position: static; scroll-margin-top: 90px; }
+  .quickResult {
+    position: sticky;
+    z-index: 5;
+    top: 75px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    margin: -12px -10px 20px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--green-dark);
+    color: var(--white);
+    font-size: 14px;
+  }
+  .quickResult strong { font-family: var(--fonte-titulo), sans-serif; font-size: 18px; }
   .explainerGrid { gap: 30px; }
 }
 
 @media (max-width: 620px) {
   .hero { padding: 30px 0 42px; }
+  .quickResult { top: 69px; }
   .breadcrumb { margin-bottom: 28px; }
   .hero h1 { font-size: 42px; }
   .calculatorSection { padding: 36px 0 50px; }

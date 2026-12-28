@@ -3,7 +3,7 @@
 }
 
 .home {
-  --heading-font: "Manrope", Arial, sans-serif;
+  --heading-font: var(--fonte-titulo), sans-serif;
 }
 
 .home :global(.site-header) {
@@ -61,6 +61,36 @@
 .heroIntro h1 span {
   display: block;
   color: var(--green-dark);
+}
+
+.heroIntro h1 {
+  --cota-largura: 5.1em;
+  --cota-espaco: .22em;
+  --cota-atraso: .9s;
+}
+
+.heroIntro h1::after {
+  max-width: 100%;
+}
+
+.mask {
+  margin-block: -.1em -.18em;
+  padding-block: .1em .18em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mask {
+    clip-path: inset(0 -1em);
+  }
+
+  .mask > span {
+    animation: subir-da-mascara 1.4s var(--ease-assentar) .15s backwards;
+  }
+}
+
+@keyframes subir-da-mascara {
+  from { transform: translateY(130%); }
+  to { transform: none; }
 }
 
 .heroIntro p {
@@ -163,6 +193,7 @@
 
 .catalogHeading p,
 .aboutGrid p {
+  max-width: 64ch;
   margin: 12px 0 0;
   color: #45504b;
   font-size: 15px;
@@ -199,6 +230,32 @@
   gap: 16px;
   min-height: 64px;
   padding: 14px 20px;
+}
+
+.catalogLink {
+  position: relative;
+}
+
+.catalogLink::after {
+  content: "";
+  position: absolute;
+  inset: auto 20px -1px;
+  height: 2px;
+  background: var(--green-mid);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .26s ease;
+}
+
+.catalogLink:is(:hover, :focus-visible)::after {
+  clip-path: inset(0);
+}
+
+.catalogLink svg {
+  transition: transform .26s ease;
+}
+
+.catalogLink:is(:hover, :focus-visible) svg {
+  transform: translateX(4px);
 }
 
 .catalogLink:hover {
@@ -242,7 +299,7 @@
 }
 
 .aboutGrid .disclaimer {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 @media (max-width: 790px) {
@@ -276,6 +333,10 @@
 
   .introLayout {
     gap: 28px;
+  }
+
+  .demo {
+    max-width: none;
   }
 
   .heroIntro h1 {

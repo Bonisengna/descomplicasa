@@ -26,7 +26,7 @@
 .kicker,
 .sectionNumber {
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .08em;
@@ -35,7 +35,7 @@
 .hero h1 {
   max-width: 760px;
   margin: 12px 0 18px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: clamp(46px, 6vw, 74px);
   line-height: 1;
   letter-spacing: -.055em;
@@ -75,7 +75,7 @@
 .updateCard span {
   display: block;
   color: var(--green);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .08em;
@@ -84,14 +84,14 @@
 .updateCard strong {
   display: block;
   margin-top: 7px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 18px;
 }
 
 .updateCard p {
   margin-top: 12px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -118,13 +118,13 @@
 
 .toc strong {
   margin-bottom: 5px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 13px;
 }
 
 .toc a {
   color: var(--gray);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -143,7 +143,7 @@
 .nextStep h2,
 .sources h2 {
   margin: 8px 0 20px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   letter-spacing: -.045em;
 }
 
@@ -183,7 +183,7 @@
 .tableWrap th {
   background: #f4faf6;
   color: var(--green-dark);
-  font-size: 11px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: .045em;
 }
@@ -193,7 +193,7 @@
 .smallNote {
   margin-top: 13px !important;
   color: var(--gray) !important;
-  font-size: 11px !important;
+  font-size: 14px !important;
 }
 
 .limitGrid {
@@ -213,14 +213,14 @@
 .limitGrid small {
   display: block;
   color: var(--gray);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .limitGrid strong {
   display: block;
   margin: 8px 0 6px;
   color: var(--green-dark);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 20px;
 }
 
@@ -237,14 +237,14 @@
 .requirements h3 {
   margin: 0;
   color: var(--green-dark);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
 }
 
 .callout p,
 .requirements p {
   margin: 7px 0 0;
   color: #3c5044;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -297,7 +297,7 @@
   padding: 18px 20px;
   cursor: pointer;
   list-style: none;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 14px;
   font-weight: 700;
 }
@@ -308,7 +308,7 @@
   margin: 0;
   padding: 0 20px 20px;
   color: var(--gray);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -325,7 +325,7 @@
 }
 
 .nextStep span {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .08em;
@@ -333,7 +333,7 @@
 }
 
 .nextStep h2 { margin-bottom: 8px; font-size: 30px; }
-.nextStep p { max-width: 650px; margin: 0; opacity: .8; font-size: 13px; line-height: 1.6; }
+.nextStep p { max-width: 650px; margin: 0; opacity: .8; font-size: 14px; line-height: 1.6; }
 .nextStep .button { flex: 0 0 auto; background: white; border-color: white; color: var(--green-dark); }
 
 .sources {
@@ -344,9 +344,9 @@
 }
 
 .sources h2 { margin-top: 0; font-size: 22px; }
-.sources p { color: var(--gray); font-size: 12px; line-height: 1.6; }
+.sources p { color: var(--gray); font-size: 14px; line-height: 1.6; }
 .sources > div { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 16px; }
-.sources a { color: var(--green-dark); font-size: 11px; font-weight: 700; }
+.sources a { color: var(--green-dark); font-size: 14px; font-weight: 700; }
 .sources a:hover { color: var(--green); }
 
 .disclaimer {
@@ -354,7 +354,7 @@
   border-top: 1px solid var(--border);
   background: var(--green-soft);
   color: var(--gray);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 

@@ -12,17 +12,17 @@
 
 .heading h2 {
   margin: 8px 0 8px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: clamp(30px, 4vw, 42px);
   line-height: 1.05;
   letter-spacing: -.045em;
 }
 
 .heading p {
-  max-width: 760px;
+  max-width: 62ch;
   margin: 0;
   color: var(--gray);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.65;
 }
 
@@ -40,7 +40,7 @@
   border-radius: 999px;
   background: var(--green-soft);
   color: var(--green-dark);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .06em;
 }
@@ -62,7 +62,7 @@
   border-bottom: 1px solid var(--border);
   background: #fbfdfb;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .tableMeta > div {
@@ -73,7 +73,16 @@
 
 .tableMeta strong {
   color: var(--graphite);
-  font-size: 13px;
+  font-size: 14px;
+}
+
+.columnsButton {
+  display: none;
+}
+
+.tableScroll:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: -2px;
 }
 
 .tableScroll {
@@ -83,7 +92,8 @@
 .table {
   width: 100%;
   min-width: 860px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .table th,
@@ -102,7 +112,7 @@
 .table th {
   background: var(--green-soft);
   color: var(--green-dark);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -110,7 +120,7 @@
 
 .table td {
   color: #45504b;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .table tbody tr:last-child td {
@@ -141,14 +151,14 @@
 }
 
 .pagination button {
-  min-height: 42px;
+  min-height: 44px;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0 15px;
   background: white;
   color: var(--green-dark);
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
@@ -170,14 +180,15 @@
   border-radius: 16px;
   background: var(--green-soft);
   color: var(--green-dark);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
 }
 
 .note {
+  max-width: 64ch;
   margin: 14px 0 0;
   color: var(--gray);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -202,10 +213,6 @@
     align-items: flex-start;
   }
 
-  .heading p {
-    font-size: 13px;
-  }
-
   .tableMeta {
     align-items: flex-start;
   }
@@ -213,6 +220,41 @@
   .tableMeta > div {
     flex-direction: column;
     gap: 3px;
+  }
+
+  .columnsButton {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: white;
+    color: var(--green-dark);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .table[data-compact="true"] {
+    min-width: 0;
+  }
+
+  .table[data-compact="true"] :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(4)) {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: 14px;
+  }
+
+  .table[data-compact="false"] :is(th, td):first-child {
+    position: sticky;
+    z-index: 1;
+    left: 0;
+    box-shadow: -2px 0 0 var(--green-soft);
+    background: var(--green-soft);
   }
 
   .pagination {
