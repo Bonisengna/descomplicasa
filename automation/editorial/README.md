@@ -10,7 +10,8 @@ Leia [instalação e evidências atuais](../../docs/editorial-mcp-installation.m
 | --- | --- |
 | `mcp/editorial-pipeline.json` | Snapshot MCP sanitizado confirmado, 78 nós e sete especialistas |
 | `mcp/editorial-pipeline-candidate.json` | Cópia local proposta e testada antes da confirmação da correção de base64 na instância |
-| `mcp/editorial-resume-candidate.json` / `.sdk.ts` | Proposta local de recuperação de snapshot aprovado; sem instalação/validação MCP e fora dos 31 testes |
+| `mcp/editorial-resume.json` | Exportação sanitizada do rascunho remoto de retomada, 21 nós; inativo, sem execução homologada e fora dos 31 testes |
+| `mcp/editorial-resume-candidate.json` / `.sdk.ts` | Especificação local usada na validação MCP da retomada; fora dos 31 testes |
 | `mcp/editorial-errors.json` | Snapshot MCP sanitizado do handler de erros, três nós |
 | `editorial-pipeline.json` / `editorial-errors.json` | Templates iniciais preservados; não representam todos os ajustes da instância |
 | `build-workflows.py` | Gerador dos templates iniciais; não sobrescrever snapshots MCP com sua saída |

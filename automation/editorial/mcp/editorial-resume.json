@@ -663,7 +663,7 @@
               "id": "key",
               "name": "snapshotKey",
               "type": "string",
-              "value": "CONFIGURAR_CHAVE_DO_SNAPSHOT"
+              "value": "={{ $('VALIDAR SNAPSHOT RECUPERADO').first().json.snapshotKey }}"
             }
           ]
         },
@@ -931,6 +931,11 @@
     }
   ],
   "settings": {
-    "timezone": "America/Sao_Paulo"
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
   }
 }

@@ -4,7 +4,11 @@
 
 A preservacao do pacote aprovado foi adicionada ao rascunho principal: `PREPARAR SNAPSHOT APROVADO` e `SALVAR SNAPSHOT APROVADO`, entre a aprovacao positiva e o registro na planilha. Uma DataTable editorial foi criada no mesmo projeto. Nenhuma execucao desses novos nodes foi realizada nesta etapa.
 
-`editorial-resume-candidate.json` e `editorial-resume-candidate.sdk.ts` sao candidatos locais com 21 nodes. Nao foram criados como workflow remoto nem homologados na instancia. A validacao MCP ficou indisponivel durante a preparacao. Nenhuma publicacao foi executada.
+O rascunho remoto de retomada foi criado com 21 nodes: https://n8n.caza85imoveis.com.br/workflow/fss86c86EW4r8dsg . O SDK e as 21 configuracoes de nodes foram validados pelo MCP, sem avisos. O fluxo continua inativo, os dois gates continuam falsos e nenhuma execucao ou publicacao foi realizada. O teste integrado da retomada continua pendente.
+
+Depois da validacao, a credencial dedicada do publicador foi vinculada ao node `PUBLICAR NO SITE`. O token ainda nao foi validado pela API: no diagnostico registrado em `docs/editorial-mcp-installation.md`, a rota respondeu 404.
+
+`editorial-resume.json` e a exportacao sanitizada do rascunho remoto. `editorial-resume-candidate.json` e `editorial-resume-candidate.sdk.ts` conservam a especificacao local usada na validacao. IDs de tabela, origem e identidades Telegram foram substituidos por campos de configuracao, e as credenciais foram removidas das exportacoes.
 
 ## Preservacao
 
