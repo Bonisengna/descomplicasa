@@ -43,7 +43,7 @@ export default function EntryCalculatorPage() {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <span className={styles.kicker}>Calculadora gratuita</span>
-              <h1>Quanto falta para comprar o imóvel?</h1>
+              <h1 data-titulo data-cota><span data-tinta>Quanto falta para comprar o imóvel?</span></h1>
               <p>
                 Junte recursos próprios, FGTS, subsídio e financiamento estimado para visualizar se o valor da compra já está coberto ou quanto ainda precisa ser completado.
               </p>
@@ -66,7 +66,7 @@ export default function EntryCalculatorPage() {
         <div className={`container ${styles.explainerGrid}`}>
           <div>
             <span className={styles.kicker}>Como interpretar</span>
-            <h2>Não confunda saldo total com dinheiro disponível para a compra.</h2>
+            <h2 data-cota><span data-tinta>Não confunda saldo total com dinheiro disponível para a compra.</span></h2>
           </div>
 
           <div className={styles.explainerCards}>

@@ -5,7 +5,7 @@ import styles from "./faixa-mcmv.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/calculadoras/faixa-minha-casa-minha-vida" },
-  title: "Calculadora de Faixa MCMV 2026 | Descomplicasa",
+  title: "Calculadora de Faixa MCMV 2026",
   description:
     "Digite sua renda familiar e descubra sua faixa do Minha Casa Minha Vida em 2026, juros aproximados, possibilidade de subsídio e limite do imóvel.",
 };
@@ -43,7 +43,7 @@ export default function McmvBandPage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Ferramenta MCMV 2026</span>
-              <h1>Em qual faixa do Minha Casa Minha Vida eu estou?</h1>
+              <h1 data-titulo data-cota><span data-tinta>Em qual faixa do Minha Casa Minha Vida eu estou?</span></h1>
               <p>
                 Informe a renda familiar bruta mensal e veja seu enquadramento, a faixa de juros nominal, a possibilidade de subsídio e o limite de valor do imóvel.
               </p>
@@ -63,7 +63,7 @@ export default function McmvBandPage() {
         <div className={`container ${styles.explainerGrid}`}>
           <div>
             <span className={styles.kicker}>Como ler o resultado</span>
-            <h2>Faixa é o começo da análise, não a aprovação.</h2>
+            <h2 data-cota><span data-tinta>Faixa é o começo da análise, não a aprovação.</span></h2>
           </div>
 
           <div className={styles.explainerCards}>
@@ -92,7 +92,7 @@ export default function McmvBandPage() {
           <div className={styles.officialCard}>
             <div>
               <span className={styles.kicker}>Dados revisados em agosto de 2026</span>
-              <h2>Quer conferir a regra na fonte?</h2>
+              <h2 data-cota><span data-tinta>Quer conferir a regra na fonte?</span></h2>
               <p>As faixas e condições desta ferramenta seguem a linha financiada publicada pelo Ministério das Cidades.</p>
             </div>
             <a

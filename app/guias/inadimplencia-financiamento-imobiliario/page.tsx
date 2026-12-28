@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { RateBars } from "@/components/charts/RateBars";
 import styles from "./article.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/inadimplencia-financiamento-imobiliario" },
-  title: "Inadimplência no financiamento imobiliário: causas e como evitar | Descomplicasa",
+  title: "Inadimplência no financiamento imobiliário: causas e como evitar",
   description:
     "Entenda por que a inadimplência no crédito imobiliário voltou a subir em 2026, o que isso muda para quem financia e como reduzir o risco de atraso.",
 };
@@ -44,7 +45,7 @@ export default function MortgageDelinquencyArticle() {
               <span>Leitura de 8 min</span>
             </div>
 
-            <h1>A inadimplência nos financiamentos imobiliários está crescendo. O que isso muda para quem vai comprar um imóvel?</h1>
+            <h1 data-titulo data-cota><span data-tinta>A inadimplência nos financiamentos imobiliários está crescendo. O que isso muda para quem vai comprar um imóvel?</span></h1>
             <p className={styles.lead}>
               O financiamento da casa própria continua sendo um crédito de longo prazo com garantia forte. Mesmo assim, os atrasos acima de 90 dias voltaram a subir nas linhas imobiliárias reguladas em 2026. Para quem está prestes a assumir um contrato de 20, 30 ou 35 anos, o dado funciona como um aviso: aprovação do banco não é a mesma coisa que conforto no orçamento.
             </p>
@@ -65,16 +66,21 @@ export default function MortgageDelinquencyArticle() {
           <div className={styles.articleBody}>
             <section id="numeros" className={styles.section}>
               <span className={styles.kicker}>Os dados</span>
-              <h2>O que os números mostram</h2>
+              <h2 data-cota><span data-tinta>O que os números mostram</span></h2>
               <p>
                 A série do Banco Central para pessoas físicas em <strong>financiamentos imobiliários com taxas reguladas</strong> considera inadimplentes as operações com pelo menos uma parcela em atraso por mais de 90 dias. Ela fechou dezembro de 2025 em 1,08%, subiu para 1,39% em janeiro de 2026, chegou a 1,50% em maio e recuou para 1,29% em junho.
               </p>
 
-              <div className={styles.dataGrid}>
-                <div><span>Dez/2025</span><strong>1,08%</strong><small>inadimplência &gt; 90 dias</small></div>
-                <div><span>Mai/2026</span><strong>1,50%</strong><small>pico recente da série</small></div>
-                <div><span>Jun/2026</span><strong>1,29%</strong><small>último dado disponível</small></div>
-              </div>
+              <RateBars
+                title="Atrasos acima de 90 dias"
+                description="Parte dos financiamentos com taxas reguladas em atraso, nos meses citados acima."
+                items={[
+                  { label: "Dez/2025", value: 1.08 },
+                  { label: "Jan/2026", value: 1.39 },
+                  { label: "Mai/2026", value: 1.5 },
+                  { label: "Jun/2026", value: 1.29 },
+                ]}
+              />
 
               <div className={styles.callout}>
                 <strong>Uma correção importante.</strong>
@@ -98,7 +104,7 @@ export default function MortgageDelinquencyArticle() {
 
             <section id="causas" className={styles.section}>
               <span className={styles.kicker}>Pressão no orçamento</span>
-              <h2>O que aumenta o risco de inadimplência</h2>
+              <h2 data-cota><span data-tinta>O que aumenta o risco de inadimplência</span></h2>
               <p>Não existe uma causa única. Na prática, o problema aparece quando uma prestação de longo prazo encontra um orçamento que perdeu margem.</p>
 
               <div className={styles.reasonList}>
@@ -123,7 +129,7 @@ export default function MortgageDelinquencyArticle() {
 
             <section id="consequencias" className={styles.section}>
               <span className={styles.kicker}>Quando atrasa</span>
-              <h2>As consequências aparecem em etapas</h2>
+              <h2 data-cota><span data-tinta>As consequências aparecem em etapas</span></h2>
               <p>As regras exatas dependem do contrato e da instituição, mas o atraso em financiamento imobiliário pode gerar multa e juros de mora, registro em cadastros restritivos e cobrança para regularização.</p>
               <p>Nos contratos com alienação fiduciária, o próprio imóvel serve como garantia da dívida. A CAIXA, por exemplo, informa que, se as parcelas em atraso não forem regularizadas, o imóvel pode chegar a leilão.</p>
 
@@ -140,7 +146,7 @@ export default function MortgageDelinquencyArticle() {
 
             <section id="comprador" className={styles.section}>
               <span className={styles.kicker}>Antes de comprar</span>
-              <h2>O que isso muda para quem vai financiar agora</h2>
+              <h2 data-cota><span data-tinta>O que isso muda para quem vai financiar agora</span></h2>
               <p>O primeiro efeito é comportamental: vale parar de usar a aprovação bancária como único critério para decidir o tamanho da compra.</p>
 
               <ul className={styles.checkList}>
@@ -157,7 +163,7 @@ export default function MortgageDelinquencyArticle() {
 
             <section id="evitar" className={styles.section}>
               <span className={styles.kicker}>Planejamento</span>
-              <h2>Como reduzir o risco de cair na inadimplência</h2>
+              <h2 data-cota><span data-tinta>Como reduzir o risco de cair na inadimplência</span></h2>
               <div className={styles.steps}>
                 <article><strong>1</strong><div><h3>Simule com folga</h3><p>Teste uma prestação abaixo do máximo que você conseguiria assumir e veja o efeito no orçamento mensal.</p></div></article>
                 <article><strong>2</strong><div><h3>Monte uma reserva antes de assinar</h3><p>Guardar alguns meses de prestações cria tempo para reagir a uma queda temporária de renda.</p></div></article>
@@ -170,7 +176,7 @@ export default function MortgageDelinquencyArticle() {
 
             <section id="resumo" className={styles.section}>
               <span className={styles.kicker}>Em uma frase</span>
-              <h2>O financiamento precisa sobreviver aos meses ruins, não apenas caber nos meses bons.</h2>
+              <h2 data-cota><span data-tinta>O financiamento precisa sobreviver aos meses ruins, não apenas caber nos meses bons.</span></h2>
               <p>
                 A inadimplência imobiliária regulada segue em nível relativamente baixo, mas voltou a subir no início de 2026. Ao mesmo tempo, a inadimplência geral das famílias atingiu recordes. Para quem vai comprar, a mensagem é simples: financiar com margem, manter reserva e entender o contrato importa tanto quanto conseguir aprovação.
               </p>

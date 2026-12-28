@@ -5,7 +5,7 @@ import styles from "./documentos-mcmv.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/checklists/documentos-mcmv" },
-  title: "Checklist de documentos MCMV | Descomplicasa",
+  title: "Checklist de documentos MCMV",
   description: "Veja os principais documentos para preparar antes de solicitar um financiamento pelo Minha Casa Minha Vida.",
 };
 
@@ -22,7 +22,7 @@ export default function McmvDocumentsPage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Checklist gratuito</span>
-              <h1>Documentos para o Minha Casa Minha Vida</h1>
+              <h1 data-titulo data-cota><span data-tinta>Documentos para o Minha Casa Minha Vida</span></h1>
               <p>Organize o básico antes de procurar o banco. Ter os documentos separados evita idas e voltas na análise.</p>
             </div>
             <aside className={styles.note}>
@@ -39,7 +39,7 @@ export default function McmvDocumentsPage() {
 
           <aside className={styles.sideCard}>
             <span className={styles.kicker}>Antes de ir ao banco</span>
-            <h2>Faça também estas duas coisas.</h2>
+            <h2 data-cota><span data-tinta>Faça também estas duas coisas.</span></h2>
             <div className={styles.sideItem}>
               <strong>1. Confira sua faixa</strong>
               <p>Veja os limites de renda, juros e subsídios atuais do programa.</p>
@@ -59,7 +59,7 @@ export default function McmvDocumentsPage() {
           <div className={styles.infoGrid}>
             <div>
               <span className={styles.kicker}>Uso do FGTS</span>
-              <h2>Vai usar FGTS na compra?</h2>
+              <h2 data-cota><span data-tinta>Vai usar FGTS na compra?</span></h2>
             </div>
             <div>
               <p>Além do extrato, o trabalhador precisa atender às regras para uso do fundo. Entre elas, somar pelo menos 3 anos de trabalho sob o regime do FGTS, consecutivos ou não, e respeitar as condições sobre outros imóveis e financiamentos ativos.</p>

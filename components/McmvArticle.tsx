@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { mcmvArticles, type McmvArticleData } from "@/lib/mcmv-articles";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, socialImage } from "@/lib/site";
 import styles from "@/app/guias/inadimplencia-financiamento-imobiliario/article.module.css";
 
 export function mcmvArticleMetadata(article: McmvArticleData): Metadata {
   const path = `/guias/${article.slug}`;
   return {
-    title: `${article.title} | DescompliCAZA`,
+    title: `${article.title}`,
     description: article.description,
     alternates: { canonical: path },
-    openGraph: { type: "article", title: article.title, description: article.description, url: absoluteUrl(path), publishedTime: "2026-11-13", modifiedTime: "2026-11-13" },
+    openGraph: { type: "article", title: article.title, description: article.description, url: absoluteUrl(path), publishedTime: "2026-11-13", modifiedTime: "2026-11-13", images: [socialImage] },
   };
 }
 
@@ -30,7 +30,7 @@ export function McmvArticle({ article }: { article: McmvArticleData }) {
       <header className={styles.hero}><div className={`container ${styles.heroInner}`}>
         <nav className={styles.breadcrumb} aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><a href="/blog">Blog</a><span>/</span><strong>Minha Casa Minha Vida</strong></nav>
         <div className={styles.meta}><span>Minha Casa Minha Vida</span><time dateTime="2026-11-13">13 de novembro de 2026</time><span>Leitura de 4 min</span></div>
-        <h1>{article.title}</h1><p className={styles.lead}>{article.lead}</p>
+        <h1 data-titulo data-cota><span data-tinta>{article.title}</span></h1><p className={styles.lead}>{article.lead}</p>
       </div></header>
       <div className={`container ${styles.layout}`}>
         <aside className={styles.sidebar}><strong>Neste artigo</strong>{article.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}<a href="#fontes">Fontes oficiais</a></aside>

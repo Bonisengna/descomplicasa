@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, socialImage } from "@/lib/site";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 import "./brand.css";
 import "./spacing.css";
+import "./motion.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,7 +31,9 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     siteName: "DescompliCAZA",
     url: siteUrl,
+    images: [socialImage],
   },
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -45,7 +49,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={fontVariables}>
       <body>
         {children}
         <Footer />

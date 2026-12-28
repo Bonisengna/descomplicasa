@@ -10,17 +10,17 @@
 
 .heading h2 {
   margin: 8px 0 8px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: clamp(31px, 4vw, 42px);
   line-height: 1.05;
   letter-spacing: -.045em;
 }
 
 .heading p {
-  max-width: 780px;
+  max-width: 62ch;
   margin: 0;
   color: var(--gray);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.65;
 }
 
@@ -57,7 +57,7 @@
   border-radius: 14px;
   background: var(--green-soft);
   color: var(--green-dark);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 18px;
   font-weight: 800;
 }
@@ -70,7 +70,7 @@
 
 .card h3 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 17px;
   letter-spacing: -.03em;
 }
@@ -78,14 +78,18 @@
 .card p {
   margin: 9px 0 18px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
 .card a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
   margin-top: auto;
   color: var(--green-dark);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -94,18 +98,19 @@
 }
 
 .disclaimer {
+  max-width: 62ch;
   margin: 18px 0 0;
   padding: 15px 17px;
   border-radius: 12px;
   background: var(--green-soft);
   color: #435048;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
 @media (max-width: 1050px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

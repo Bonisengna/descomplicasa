@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { NumberField } from "@/components/NumberField";
 import styles from "./faixa-mcmv.module.css";
 
 type BandResult = {
@@ -99,10 +100,9 @@ function classify(income: number): BandResult | null {
 const examples = [2800, 4500, 7500, 11000];
 
 export function McmvBandCalculator() {
-  const [income, setIncome] = useState("4500");
-  const numericIncome = Number(income.replace(",", "."));
-  const result = useMemo(() => classify(numericIncome), [numericIncome]);
-  const markerPosition = Math.min(Math.max((numericIncome / 13000) * 100, 0), 100);
+  const [income, setIncome] = useState(4500);
+  const result = useMemo(() => classify(income), [income]);
+  const markerPosition = Math.min(Math.max((income / 13000) * 100, 0), 100);
 
   return (
     <section className={styles.calculatorSection}>
@@ -112,27 +112,12 @@ export function McmvBandCalculator() {
           <h2>Digite a renda familiar bruta mensal</h2>
           <p className={styles.formIntro}>Use o valor antes dos descontos. Se mais de uma pessoa compõe a renda da proposta, considere a soma.</p>
 
-          <label className={styles.field}>
-            <span>Renda familiar bruta mensal</span>
-            <div className={styles.inputShell}>
-              <span>R$</span>
-              <input
-                type="number"
-                min="0"
-                step="100"
-                value={income}
-                onChange={(event) => setIncome(event.target.value)}
-                inputMode="decimal"
-                aria-describedby="income-help"
-              />
-            </div>
-            <small id="income-help">Exemplo: salários, pró-labore e outras rendas brutas consideradas na composição.</small>
-          </label>
+          <NumberField label="Renda familiar bruta mensal" value={income} onChange={setIncome} min={0} max={1000000} rangeMessage="Use uma renda de até R$ 1 milhão por mês." prefix="R$" money large placeholder="Ex.: 4.500" hint="Exemplo: salários, pró-labore e outras rendas brutas consideradas na composição." />
 
           <div className={styles.examples}>
             <span>Testar exemplo:</span>
             {examples.map((value) => (
-              <button key={value} type="button" onClick={() => setIncome(String(value))}>
+              <button key={value} type="button" onClick={() => setIncome(value)}>
                 {brl.format(value)}
               </button>
             ))}
@@ -140,7 +125,7 @@ export function McmvBandCalculator() {
 
           <div className={styles.scale} aria-hidden="true">
             <div className={styles.scaleLabels}>
-              <span>Faixa 1</span><span>Faixa 2</span><span>Faixa 3</span><span>Classe Média</span>
+              {["Faixa 1", "Faixa 2", "Faixa 3", "Classe Média"].map((band) => <span key={band} data-active={result?.band === band}>{band}</span>)}
             </div>
             <div className={styles.scaleBar}>
               <span className={styles.marker} style={{ left: `${markerPosition}%` }} />

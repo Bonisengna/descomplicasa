@@ -28,7 +28,7 @@
 .hero h1 {
   max-width: 760px;
   margin: 18px 0 20px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: clamp(46px, 7vw, 78px);
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -58,14 +58,14 @@
 .updated span {
   margin-bottom: 8px;
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 .updated time {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 17px;
   font-weight: 700;
 }
@@ -94,7 +94,7 @@
 
 .summary > span {
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -102,7 +102,7 @@
 
 .summary h2 {
   margin: 10px 0 9px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 23px;
   letter-spacing: -0.035em;
 }
@@ -110,7 +110,7 @@
 .summary > p {
   margin: 0 0 24px;
   color: var(--gray);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -127,7 +127,7 @@
   align-items: baseline;
   padding: 8px 0;
   color: #45504b;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.35;
   transition: color 0.2s ease;
 }
@@ -138,8 +138,8 @@
 
 .summary nav a span {
   color: var(--green);
-  font-family: "Manrope", sans-serif;
-  font-size: 10px;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -171,14 +171,14 @@
   border-radius: 50%;
   background: var(--green-soft);
   color: var(--green-dark);
-  font-family: "Manrope", sans-serif;
-  font-size: 11px;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 12px;
   font-weight: 800;
 }
 
 .policySection h2 {
   margin: 4px 0 15px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: clamp(23px, 3vw, 30px);
   line-height: 1.18;
   letter-spacing: -0.04em;

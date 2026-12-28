@@ -5,7 +5,7 @@ import styles from "./amortizacao.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/calculadoras/amortizacao" },
-  title: "Simulador de amortização de financiamento | DescompliCAZA",
+  title: "Simulador de amortização de financiamento",
   description:
     "Simule aporte imediato, aporte anual e uso periódico do FGTS no financiamento imobiliário e veja a redução estimada de prazo, parcela e juros.",
 };
@@ -35,7 +35,7 @@ export default function AmortizationPage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Simulador gratuito</span>
-              <h1>Veja quanto seus aportes podem encurtar o financiamento.</h1>
+              <h1 data-titulo data-cota><span data-tinta>Veja quanto seus aportes podem encurtar o financiamento.</span></h1>
               <p>
                 Informe o saldo devedor, o prazo e a taxa. Depois combine aporte hoje, aportes anuais e FGTS quando elegível para comparar diferentes estratégias de amortização.
               </p>
@@ -57,7 +57,7 @@ export default function AmortizationPage() {
         <div className={`container ${styles.explainerGrid}`}>
           <div>
             <span className={styles.kicker}>Como interpretar</span>
-            <h2>O aporte reduz o saldo. O efeito depende da estratégia.</h2>
+            <h2 data-cota><span data-tinta>O aporte reduz o saldo. O efeito depende da estratégia.</span></h2>
           </div>
           <div className={styles.explainerCards}>
             <article>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { NumberField } from "@/components/NumberField";
 import styles from "./itbi.module.css";
 
 type City =
@@ -192,44 +193,18 @@ export function ItbiCalculator() {
             </select>
           </label>
 
-          <label className={styles.field}>
-            <span>Valor-base para estimativa</span>
-            <div className={styles.input}>
-              <span>R$</span>
-              <input type="number" min="0" step="1000" value={baseValue} onChange={(e) => setBaseValue(Number(e.target.value))} />
-            </div>
-            <small>Use como referência o valor da operação. A prefeitura pode determinar a base conforme a legislação aplicável.</small>
-          </label>
+          <div className={styles.field}><NumberField label="Valor-base para estimativa" value={baseValue} onChange={setBaseValue} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money hint="Use como referência o valor da operação. A prefeitura pode determinar a base conforme a legislação aplicável." /></div>
 
           {showFinancing && (
-            <label className={styles.field}>
-              <span>Valor financiado elegível</span>
-              <div className={styles.input}>
-                <span>R$</span>
-                <input type="number" min="0" step="1000" value={financed} onChange={(e) => setFinanced(Number(e.target.value))} />
-              </div>
-              <small>Informe apenas a parcela do financiamento que se enquadra na regra reduzida do município.</small>
-            </label>
+            <div className={styles.field}><NumberField label="Valor financiado elegível" value={financed} onChange={setFinanced} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money hint="Informe apenas a parcela do financiamento que se enquadra na regra reduzida do município." /></div>
           )}
 
           {showFgts && (
-            <label className={styles.field}>
-              <span>FGTS usado na operação</span>
-              <div className={styles.input}>
-                <span>R$</span>
-                <input type="number" min="0" step="1000" value={fgts} onChange={(e) => setFgts(Number(e.target.value))} />
-              </div>
-            </label>
+            <div className={styles.field}><NumberField label="FGTS usado na operação" value={fgts} onChange={setFgts} min={0} max={100000000} rangeMessage="Use um valor de até R$ 100 milhões." prefix="R$" money /></div>
           )}
 
           {city === "other" && (
-            <label className={styles.field}>
-              <span>Alíquota municipal</span>
-              <div className={styles.input}>
-                <input type="number" min="0" max="10" step="0.01" value={manualRate} onChange={(e) => setManualRate(Number(e.target.value))} />
-                <span>%</span>
-              </div>
-            </label>
+            <div className={styles.field}><NumberField label="Alíquota municipal" value={manualRate} onChange={setManualRate} min={0} max={10} rangeMessage="Use uma alíquota de 0% a 10%." suffix="%" /></div>
           )}
 
           <div className={styles.rule}>

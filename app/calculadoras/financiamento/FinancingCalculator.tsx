@@ -1,19 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { FinancingCharts } from "@/components/charts/FinancingCharts";
+import { simulateFinancing } from "@/lib/finance/amortization";
+import type { RateType, SystemType } from "@/lib/finance/amortization";
+import { NumberField } from "@/components/NumberField";
 import styles from "./financiamento.module.css";
 import tableStyles from "./amortization-table.module.css";
-
-type SystemType = "sac" | "price";
-
-type ScheduleRow = {
-  month: number;
-  openingBalance: number;
-  interest: number;
-  amortization: number;
-  payment: number;
-  closingBalance: number;
-};
 
 const money = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -23,132 +16,31 @@ const money = new Intl.NumberFormat("pt-BR", {
 
 const rowsPerPage = 12;
 
-function clampNumber(value: number, min: number, max: number) {
-  if (Number.isNaN(value)) return min;
-  return Math.min(Math.max(value, min), max);
-}
-
 export function FinancingCalculator() {
   const [propertyValue, setPropertyValue] = useState(300000);
   const [downPayment, setDownPayment] = useState(60000);
   const [years, setYears] = useState(30);
   const [annualRate, setAnnualRate] = useState(10);
+  const [rateType, setRateType] = useState<RateType>("efetiva");
   const [system, setSystem] = useState<SystemType>("sac");
   const [schedulePage, setSchedulePage] = useState(0);
+  const [allColumns, setAllColumns] = useState(false);
 
-  const result = useMemo(() => {
-    const value = Math.max(propertyValue, 0);
-    const entry = clampNumber(downPayment, 0, value);
-    const principal = Math.max(value - entry, 0);
-    const months = Math.max(Math.round(years * 12), 1);
-    const annual = Math.max(annualRate, 0) / 100;
-    const monthlyRate = annual === 0 ? 0 : Math.pow(1 + annual, 1 / 12) - 1;
-
-    const schedule: ScheduleRow[] = [];
-
-    if (principal <= 0) {
-      return {
-        value,
-        entry,
-        principal,
-        months,
-        monthlyRate,
-        firstPayment: 0,
-        lastPayment: 0,
-        totalInterest: 0,
-        totalPaid: 0,
-        entryPercent: value > 0 ? (entry / value) * 100 : 0,
-        financedPercent: 0,
-        schedule,
-      };
-    }
-
-    if (system === "price") {
-      const payment =
-        monthlyRate === 0
-          ? principal / months
-          : (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
-
-      let balance = principal;
-      let totalInterest = 0;
-
-      for (let month = 1; month <= months; month += 1) {
-        const openingBalance = balance;
-        const interest = openingBalance * monthlyRate;
-        const amortization = month === months ? openingBalance : Math.min(payment - interest, openingBalance);
-        const actualPayment = interest + amortization;
-        balance = Math.max(openingBalance - amortization, 0);
-        totalInterest += interest;
-
-        schedule.push({
-          month,
-          openingBalance,
-          interest,
-          amortization,
-          payment: actualPayment,
-          closingBalance: balance,
-        });
-      }
-
-      return {
-        value,
-        entry,
-        principal,
-        months,
-        monthlyRate,
-        firstPayment: schedule[0]?.payment ?? 0,
-        lastPayment: schedule.at(-1)?.payment ?? 0,
-        totalInterest,
-        totalPaid: principal + totalInterest,
-        entryPercent: value > 0 ? (entry / value) * 100 : 0,
-        financedPercent: value > 0 ? (principal / value) * 100 : 0,
-        schedule,
-      };
-    }
-
-    const constantAmortization = principal / months;
-    let balance = principal;
-    let totalInterest = 0;
-
-    for (let month = 1; month <= months; month += 1) {
-      const openingBalance = balance;
-      const interest = openingBalance * monthlyRate;
-      const amortization = month === months ? openingBalance : Math.min(constantAmortization, openingBalance);
-      const payment = amortization + interest;
-      balance = Math.max(openingBalance - amortization, 0);
-      totalInterest += interest;
-
-      schedule.push({
-        month,
-        openingBalance,
-        interest,
-        amortization,
-        payment,
-        closingBalance: balance,
-      });
-    }
-
+  const { sac, price } = useMemo(() => {
+    const input = { propertyValue, downPayment, years, annualRate, rateType };
     return {
-      value,
-      entry,
-      principal,
-      months,
-      monthlyRate,
-      firstPayment: schedule[0]?.payment ?? 0,
-      lastPayment: schedule.at(-1)?.payment ?? 0,
-      totalInterest,
-      totalPaid: principal + totalInterest,
-      entryPercent: value > 0 ? (entry / value) * 100 : 0,
-      financedPercent: value > 0 ? (principal / value) * 100 : 0,
-      schedule,
+      sac: simulateFinancing({ ...input, system: "sac" }),
+      price: simulateFinancing({ ...input, system: "price" }),
     };
-  }, [propertyValue, downPayment, years, annualRate, system]);
+  }, [propertyValue, downPayment, years, annualRate, rateType]);
+  const result = system === "sac" ? sac : price;
 
   useEffect(() => {
     setSchedulePage(0);
-  }, [propertyValue, downPayment, years, annualRate, system]);
+  }, [propertyValue, downPayment, years, annualRate, rateType, system]);
 
-  const invalidEntry = downPayment > propertyValue || downPayment < 0;
+  const invalidEntry = downPayment > propertyValue;
+  const paymentLabel = system === "sac" ? "Primeira parcela estimada" : "Parcela estimada";
   const pageCount = Math.max(Math.ceil(result.schedule.length / rowsPerPage), 1);
   const safePage = Math.min(schedulePage, pageCount - 1);
   const firstVisibleMonth = safePage * rowsPerPage + 1;
@@ -164,72 +56,44 @@ export function FinancingCalculator() {
             <strong>Preencha os valores</strong>
           </div>
 
+          <a className={styles.quickResult} href="#resultado">
+            <span>{invalidEntry ? "Resultado" : paymentLabel}</span>
+            <strong>{invalidEntry ? "Revise a entrada" : money.format(result.firstPayment)}</strong>
+          </a>
+
           <div className={styles.fieldGrid}>
-            <label className={styles.field}>
-              <span>Valor do imóvel</span>
-              <div className={styles.inputShell}>
-                <span>R$</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="1000"
-                  value={propertyValue}
-                  onChange={(event) => setPropertyValue(Number(event.target.value))}
-                  inputMode="decimal"
-                />
-              </div>
-            </label>
-
-            <label className={styles.field}>
-              <span>Entrada</span>
-              <div className={`${styles.inputShell} ${invalidEntry ? styles.inputError : ""}`}>
-                <span>R$</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="1000"
-                  value={downPayment}
-                  onChange={(event) => setDownPayment(Number(event.target.value))}
-                  inputMode="decimal"
-                  aria-invalid={invalidEntry}
-                />
-              </div>
-              {invalidEntry && <small>A entrada deve ficar entre R$ 0 e o valor do imóvel.</small>}
-            </label>
-
-            <label className={styles.field}>
-              <span>Prazo</span>
-              <div className={styles.inputShell}>
-                <input
-                  type="number"
-                  min="1"
-                  max="35"
-                  step="1"
-                  value={years}
-                  onChange={(event) => setYears(clampNumber(Number(event.target.value), 1, 35))}
-                  inputMode="numeric"
-                />
-                <span>anos</span>
-              </div>
-              <small>{result.months} meses</small>
-            </label>
-
-            <label className={styles.field}>
-              <span>Taxa de juros anual</span>
-              <div className={styles.inputShell}>
-                <input
-                  type="number"
-                  min="0"
-                  max="30"
-                  step="0.01"
-                  value={annualRate}
-                  onChange={(event) => setAnnualRate(clampNumber(Number(event.target.value), 0, 30))}
-                  inputMode="decimal"
-                />
-                <span>% a.a.</span>
-              </div>
-              <small>Informe a taxa apresentada na simulação do banco.</small>
-            </label>
+            <NumberField
+              label="Valor do imóvel" prefix="R$" money
+              value={propertyValue} onChange={setPropertyValue}
+              min={1} max={100_000_000} rangeMessage="Use um valor entre R$ 1 e R$ 100 milhões."
+            />
+            <NumberField
+              label="Entrada" prefix="R$" money
+              value={downPayment} onChange={setDownPayment}
+              min={0} max={100_000_000} rangeMessage="Use um valor de até R$ 100 milhões."
+              error={invalidEntry ? "A entrada não pode ser maior que o valor do imóvel." : undefined}
+            />
+            <NumberField
+              label="Prazo" suffix="anos" integer
+              value={years} onChange={setYears}
+              min={1} max={35} rangeMessage="Use um prazo de 1 a 35 anos."
+              hint={`${result.months} meses`}
+            />
+            <NumberField
+              label="Taxa de juros anual" suffix="% a.a."
+              value={annualRate} onChange={setAnnualRate}
+              min={0} max={30} rangeMessage="Use uma taxa de 0% a 30% ao ano."
+              hint="Veja na simulação do banco se a taxa é efetiva ou nominal. A parcela muda."
+            >
+              <fieldset className={styles.rateType} aria-label="Tipo de taxa">
+                {([["efetiva", "Efetiva"], ["nominal", "Nominal"]] as const).map(([value, name]) => (
+                  <label key={value}>
+                    <input type="radio" name="rateType" checked={rateType === value} onChange={() => setRateType(value)} />
+                    {name}
+                  </label>
+                ))}
+              </fieldset>
+            </NumberField>
           </div>
 
           <fieldset className={styles.systemFieldset}>
@@ -266,6 +130,7 @@ export function FinancingCalculator() {
               setDownPayment(60000);
               setYears(30);
               setAnnualRate(10);
+              setRateType("efetiva");
               setSystem("sac");
             }}
           >
@@ -273,22 +138,26 @@ export function FinancingCalculator() {
           </button>
         </div>
 
-        <aside className={styles.resultCard} aria-live="polite">
+        <aside id="resultado" className={styles.resultCard} aria-live="polite">
           <div className={styles.resultTopline}>
             <span>Resultado estimado</span>
             <strong>{system.toUpperCase()}</strong>
           </div>
 
           <div className={styles.primaryResult}>
-            <span>{system === "sac" ? "Primeira parcela estimada" : "Parcela estimada"}</span>
-            <strong>{money.format(result.firstPayment)}</strong>
-            {system === "sac" && <small>Última parcela estimada: {money.format(result.lastPayment)}</small>}
+            <span>{paymentLabel}</span>
+            <strong key={invalidEntry ? "revisar" : result.firstPayment} data-pending={invalidEntry}>
+              {invalidEntry ? "Revise a entrada" : money.format(result.firstPayment)}
+            </strong>
+            {invalidEntry && <small>Ela está maior que o valor do imóvel, então não há como simular.</small>}
+            {!invalidEntry && system === "sac" && <small>Última parcela estimada: {money.format(result.lastPayment)}</small>}
           </div>
 
+          {!invalidEntry && (<>
           <dl className={styles.resultList}>
             <div><dt>Valor financiado</dt><dd>{money.format(result.principal)}</dd></div>
             <div><dt>Prazo</dt><dd>{result.months} meses</dd></div>
-            <div><dt>Taxa mensal equivalente</dt><dd>{(result.monthlyRate * 100).toFixed(3).replace(".", ",")}%</dd></div>
+            <div><dt>Taxa mensal usada</dt><dd>{(result.monthlyRate * 100).toFixed(3).replace(".", ",")}%</dd></div>
             <div><dt>Juros estimados no período</dt><dd>{money.format(result.totalInterest)}</dd></div>
             <div><dt>Total pago ao financiamento</dt><dd>{money.format(result.totalPaid)}</dd></div>
           </dl>
@@ -307,17 +176,21 @@ export function FinancingCalculator() {
             </div>
           </div>
 
+          </>)}
+
           <p className={styles.resultNote}>
-            A taxa anual é convertida para uma taxa mensal equivalente para esta estimativa. O resultado não considera CET, seguros, TR, tarifas e outros custos do contrato.
+            {rateType === "efetiva" ? "A taxa efetiva anual é convertida para a taxa mensal equivalente." : "A taxa nominal anual é dividida por 12."}{" "} O resultado não considera CET, seguros, TR, tarifas e outros custos do contrato.
           </p>
         </aside>
       </div>
+
+      <FinancingCharts sac={sac} price={price} system={system} />
 
       <div className={`container ${tableStyles.scheduleSection}`}>
         <div className={tableStyles.heading}>
           <div>
             <span className={tableStyles.kicker}>Evolução do financiamento</span>
-            <h2>Tabela mês a mês</h2>
+            <h2 data-cota><span data-tinta>Tabela mês a mês</span></h2>
             <p>
               Veja quanto de cada prestação corresponde a juros e amortização, e como o saldo devedor diminui ao longo do contrato.
             </p>
@@ -335,8 +208,17 @@ export function FinancingCalculator() {
               <span>Página {safePage + 1} de {pageCount}</span>
             </div>
 
-            <div className={tableStyles.tableScroll}>
-              <table className={tableStyles.table}>
+            <button
+              className={tableStyles.columnsButton}
+              type="button"
+              aria-pressed={allColumns}
+              onClick={() => setAllColumns((value) => !value)}
+            >
+              {allColumns ? "Mostrar menos colunas" : "Ver juros e amortização"}
+            </button>
+
+            <div className={tableStyles.tableScroll} role="region" aria-label="Tabela mês a mês" tabIndex={0}>
+              <table className={tableStyles.table} data-compact={!allColumns}>
                 <caption className={tableStyles.srOnly}>
                   Evolução mensal do saldo devedor no sistema {system.toUpperCase()}
                 </caption>
@@ -384,7 +266,7 @@ export function FinancingCalculator() {
           </div>
         ) : (
           <div className={tableStyles.emptyState}>
-            Informe um valor de imóvel maior que a entrada para visualizar a evolução mensal.
+            Informe uma entrada menor que o valor do imóvel para ver os gráficos e a evolução mensal.
           </div>
         )}
 

@@ -25,7 +25,7 @@
 
 .kicker {
   color: var(--green);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .08em;
@@ -35,7 +35,7 @@
 .checklistCard h2,
 .sideCard h2,
 .infoSection h2 {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   letter-spacing: -.05em;
 }
 
@@ -63,14 +63,14 @@
 
 .note strong {
   display: block;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 15px;
 }
 
 .note p {
   margin-top: 9px;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -109,7 +109,7 @@
   max-width: 660px;
   margin: 0;
   color: var(--gray);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -122,13 +122,13 @@
 .progressValue strong {
   display: block;
   color: var(--green);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 28px;
 }
 
 .progressValue span {
   color: var(--gray);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .progressBar {
@@ -201,7 +201,7 @@
 
 .itemCopy strong {
   display: block;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 14px;
 }
 
@@ -209,7 +209,7 @@
   display: block;
   margin-top: 5px;
   color: var(--gray);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -222,7 +222,7 @@
   padding-top: 20px;
   border-top: 1px solid var(--border);
   color: var(--gray);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .checklistFooter button {
@@ -252,21 +252,21 @@
 }
 
 .sideItem strong {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--fonte-titulo), sans-serif;
   font-size: 14px;
 }
 
 .sideItem p {
   margin: 7px 0 12px;
   color: var(--gray);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
 .sideItem a,
 .infoSection a {
   color: var(--green-dark);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -302,7 +302,7 @@
   padding: 20px 0;
   border-top: 1px solid var(--border);
   color: var(--gray);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 

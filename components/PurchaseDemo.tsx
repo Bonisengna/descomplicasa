@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import styles from "./PurchaseDemo.module.css";
 
-const property = { label: "Valor do imóvel", amount: 300_000 };
+const property = { label: "Valor do imóvel", amount: 300_000, color: undefined };
 const initialCosts = [
-  { label: "Entrada", amount: 60_000 },
-  { label: "ITBI estimado", amount: 9_000 },
-  { label: "Escritura", amount: 2_800 },
-  { label: "Registro", amount: 3_200 },
-  { label: "Outros custos", amount: 2_450 },
+  { label: "Entrada", amount: 60_000, color: "var(--chart-amortizacao)" },
+  { label: "ITBI estimado", amount: 9_000, color: "var(--chart-juros)" },
+  { label: "Escritura", amount: 2_800, color: "var(--chart-price)" },
+  { label: "Registro", amount: 3_200, color: "var(--chart-outros)" },
+  { label: "Outros custos", amount: 2_450, color: "var(--gray)" },
 ];
 
 const costs = [property, ...initialCosts];
@@ -19,7 +19,6 @@ const formatAmount = new Intl.NumberFormat("pt-BR");
 const rowInterval = 420;
 const characterInterval = 58;
 const totalDelay = costs.length * rowInterval + 120;
-const totalHoldMs = 3000;
 const visibleThreshold = 0.2;
 
 function AnimatedAmount({ amount, delay, onComplete }: { amount: number; delay: number; onComplete?: () => void }) {
@@ -64,49 +63,33 @@ export function PurchaseDemo() {
     if (typeof motion.addEventListener !== "function") return;
 
     let visible = false;
-    let replay: number | undefined;
-    const canPlay = () => visible && !document.hidden && !motion.matches;
-
     const stop = () => {
-      window.clearTimeout(replay);
-      replay = undefined;
       card.dataset.reveal = "complete";
     };
-
-    const updatePlayback = () => {
-      if (!canPlay()) {
-        stop();
-      } else if (replay === undefined && card.dataset.reveal !== "playing") {
-        card.dataset.reveal = "playing";
-      }
+    const stopWhenHidden = () => {
+      if (document.hidden) stop();
     };
 
-    finishCycleRef.current = () => {
-      if (card.dataset.reveal !== "playing") return;
-      card.dataset.reveal = "complete";
-      if (!canPlay()) return;
+    finishCycleRef.current = stop;
 
-      replay = window.setTimeout(() => {
-        replay = undefined;
-        updatePlayback();
-      }, totalHoldMs);
-    };
-
+    // Toca uma vez a cada entrada na tela, sem repetir enquanto o cartão está visível.
     const observer = new IntersectionObserver(([entry]) => {
-      visible = Boolean(entry && entry.intersectionRatio >= visibleThreshold);
-      updatePlayback();
+      const nowVisible = Boolean(entry && entry.intersectionRatio >= visibleThreshold);
+      if (nowVisible && !visible && !document.hidden && !motion.matches) card.dataset.reveal = "playing";
+      if (!nowVisible) stop();
+      visible = nowVisible;
     }, { threshold: visibleThreshold });
 
     stop();
-    motion.addEventListener("change", updatePlayback);
-    document.addEventListener("visibilitychange", updatePlayback);
+    motion.addEventListener("change", stop);
+    document.addEventListener("visibilitychange", stopWhenHidden);
     observer.observe(card);
 
     return () => {
       stop();
       observer.disconnect();
-      motion.removeEventListener("change", updatePlayback);
-      document.removeEventListener("visibilitychange", updatePlayback);
+      motion.removeEventListener("change", stop);
+      document.removeEventListener("visibilitychange", stopWhenHidden);
       finishCycleRef.current = null;
       delete card.dataset.reveal;
     };
@@ -116,9 +99,9 @@ export function PurchaseDemo() {
     <section ref={cardRef} className={styles.card}>
       <h2>Quanto custa começar a compra?</h2>
       <dl className={styles.costs}>
-        {costs.map(({ label, amount }, index) => (
+        {costs.map(({ label, amount, color }, index) => (
           <div className={styles.row} key={label}>
-            <dt>{label}</dt>
+            <dt>{color && <i style={{ background: color }} />}{label}</dt>
             <dd><AnimatedAmount amount={amount} delay={index * rowInterval} /></dd>
           </div>
         ))}
@@ -127,6 +110,11 @@ export function PurchaseDemo() {
           <dd><AnimatedAmount amount={total} delay={totalDelay} onComplete={() => finishCycleRef.current?.()} /></dd>
         </div>
       </dl>
+      <div className={styles.share} aria-hidden="true">
+        {initialCosts.map(({ label, amount, color }) => (
+          <span key={label} style={{ flexGrow: amount, background: color }} />
+        ))}
+      </div>
       <p className={styles.note}>Valores ilustrativos. Use as calculadoras para estimar seus custos.</p>
     </section>
   );

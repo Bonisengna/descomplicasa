@@ -4,7 +4,7 @@ import styles from "../minha-casa-minha-vida/mcmv.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/itbi" },
-  title: "ITBI: o que é, como calcular e quando pagar | DescompliCAZA",
+  title: "ITBI: o que é, como calcular e quando pagar",
   description:
     "Entenda o ITBI na compra do imóvel: quem cobra, como é calculado, por que a alíquota varia por município, base de cálculo, pagamento e cuidados com a guia.",
 };
@@ -66,7 +66,7 @@ export default function ItbiGuidePage() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.kicker}>Guia prático</span>
-              <h1>ITBI sem sustos na compra do imóvel</h1>
+              <h1 data-titulo data-cota><span data-tinta>ITBI sem sustos na compra do imóvel</span></h1>
               <p>Entenda de onde vem esse custo, como estimar o valor e o que conferir antes de emitir ou pagar a guia.</p>
             </div>
 
@@ -96,7 +96,7 @@ export default function ItbiGuidePage() {
         <article className={styles.article}>
           <section id="o-que-e" className={styles.section}>
             <span className={styles.sectionNumber}>01</span>
-            <h2>O que é o ITBI</h2>
+            <h2 data-cota><span data-tinta>O que é o ITBI</span></h2>
             <p>ITBI é o Imposto sobre a Transmissão Inter Vivos, por ato oneroso, de bens imóveis e de direitos a eles relativos. A compra e venda de uma casa, apartamento ou terreno é o exemplo mais comum de operação em que ele aparece.</p>
             <p>A Constituição Federal atribui aos municípios a competência para instituir esse imposto. Por isso, duas compras de mesmo valor em cidades diferentes podem ter custos e procedimentos diferentes.</p>
 
@@ -108,7 +108,7 @@ export default function ItbiGuidePage() {
 
           <section id="quem-cobra" className={styles.section}>
             <span className={styles.sectionNumber}>02</span>
-            <h2>Quem cobra e quem deve pagar</h2>
+            <h2 data-cota><span data-tinta>Quem cobra e quem deve pagar</span></h2>
             <p>O ITBI pertence ao município onde o imóvel está localizado. Não importa onde comprador e vendedor moram ou onde o contrato foi assinado: para saber a regra, consulte a prefeitura da localização do bem.</p>
             <p>O Código Tributário Nacional estabelece que o contribuinte pode ser qualquer das partes da operação, conforme definido em lei. Em muitas cidades, o adquirente é indicado como responsável, mas isso deve ser confirmado na legislação municipal.</p>
 
@@ -120,7 +120,7 @@ export default function ItbiGuidePage() {
 
           <section id="calculo" className={styles.section}>
             <span className={styles.sectionNumber}>03</span>
-            <h2>Como estimar o ITBI</h2>
+            <h2 data-cota><span data-tinta>Como estimar o ITBI</span></h2>
             <p>A conta básica é simples, mas os dois números usados nela precisam estar corretos.</p>
 
             <div className={styles.callout}>
@@ -139,7 +139,7 @@ export default function ItbiGuidePage() {
 
           <section id="base" className={styles.section}>
             <span className={styles.sectionNumber}>04</span>
-            <h2>Qual valor entra na base de cálculo</h2>
+            <h2 data-cota><span data-tinta>Qual valor entra na base de cálculo</span></h2>
             <p>Em 2026, o Código Tributário Nacional passou a detalhar que o valor venal, para fins de ITBI, corresponde ao valor pelo qual o bem ou direito seria negociado à vista em condições normais de mercado.</p>
             <p>O CTN também passou a prever que a estimativa municipal deve usar critérios técnicos, como preços praticados no mercado, dados de cartórios e agentes financeiros, localização, tipologia, padrão, área e outras características do imóvel. O município deve divulgar os critérios e permitir contestação pelo contribuinte em procedimento específico.</p>
 
@@ -156,7 +156,7 @@ export default function ItbiGuidePage() {
 
           <section id="aliquota" className={styles.section}>
             <span className={styles.sectionNumber}>05</span>
-            <h2>A alíquota depende do município</h2>
+            <h2 data-cota><span data-tinta>A alíquota depende do município</span></h2>
             <p>Não existe uma porcentagem única válida para todo o Brasil. Cada município possui sua legislação e pode adotar alíquota geral, faixas, tratamentos diferenciados ou benefícios para determinadas situações.</p>
 
             <div className={styles.reasonList}>
@@ -168,7 +168,7 @@ export default function ItbiGuidePage() {
 
           <section id="quando" className={styles.section}>
             <span className={styles.sectionNumber}>06</span>
-            <h2>Quando o ITBI entra no processo de compra</h2>
+            <h2 data-cota><span data-tinta>Quando o ITBI entra no processo de compra</span></h2>
             <p>Pelo Código Civil, a propriedade do imóvel é transferida entre vivos com o registro do título no Registro de Imóveis. Na jornada prática da compra, a guia e a comprovação do ITBI normalmente fazem parte da preparação para escritura e/ou registro.</p>
             <p>O momento exato de emissão, vencimento e recolhimento depende do procedimento municipal e do tipo de título usado na operação. Em uma compra financiada, o contrato bancário pode exercer função de título para registro, conforme a modalidade.</p>
 
@@ -182,7 +182,7 @@ export default function ItbiGuidePage() {
 
           <section id="financiamento" className={styles.section}>
             <span className={styles.sectionNumber}>07</span>
-            <h2>Financiamento e Minha Casa Minha Vida</h2>
+            <h2 data-cota><span data-tinta>Financiamento e Minha Casa Minha Vida</span></h2>
             <p>Financiar o imóvel não elimina automaticamente o ITBI. O imposto continua fazendo parte do planejamento da compra, salvo quando a legislação aplicável prevê benefício específico.</p>
             <p>O mesmo cuidado vale para o Minha Casa Minha Vida: não trate “MCMV = ITBI grátis” como regra nacional. Isenções e reduções dependem da legislação municipal e do enquadramento concreto da operação.</p>
 
@@ -199,7 +199,7 @@ export default function ItbiGuidePage() {
 
           <section id="conferir" className={styles.section}>
             <span className={styles.sectionNumber}>08</span>
-            <h2>O que conferir antes de pagar a guia</h2>
+            <h2 data-cota><span data-tinta>O que conferir antes de pagar a guia</span></h2>
             <ul className={styles.bullets}>
               <li><strong>Município correto:</strong> a guia deve corresponder ao local onde está o imóvel.</li>
               <li><strong>Dados do imóvel:</strong> inscrição imobiliária, endereço, matrícula ou identificação usada pelo município.</li>
@@ -219,7 +219,7 @@ export default function ItbiGuidePage() {
 
           <section id="faq" className={styles.section}>
             <span className={styles.sectionNumber}>09</span>
-            <h2>Perguntas frequentes</h2>
+            <h2 data-cota><span data-tinta>Perguntas frequentes</span></h2>
             <div className={styles.faq}>
               {faq.map((item) => (
                 <details key={item.question} className={styles.faqItem}>

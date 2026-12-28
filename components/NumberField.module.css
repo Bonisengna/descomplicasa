@@ -1,0 +1,41 @@
+.field { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+.field > label { color: #303b36; font-size: 14px; font-weight: 600; }
+.field small { color: var(--gray); font-size: 13px; line-height: 1.45; }
+
+.shell {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #cfddd3;
+  border-radius: 12px;
+  background: var(--white);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.shell:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(22, 128, 58, .09); }
+.shell span { color: var(--gray); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.shell input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--graphite);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+.shell input::placeholder { color: #6b776f; font-weight: 500; }
+.field[data-large="true"] input { font-size: 25px; }
+
+.shell[data-invalid="true"], .shell[data-invalid="true"]:focus-within {
+  border-color: #b83a3a;
+  box-shadow: 0 0 0 3px rgba(184, 58, 58, .1);
+}
+.field .error { color: #a32f2f; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .shell input { scroll-margin-top: 190px; }
+}

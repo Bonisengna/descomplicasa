@@ -1,13 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Header() {
   const [open, setOpen] = useState(false);
 
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
   return (
+    <>
+    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header className="site-header">
       <div className="container header-inner">
         <a className="brand" href="/" aria-label="DescompliCAZA - início" onClick={close}>
@@ -21,6 +35,7 @@ export function Header() {
         </a>
 
         <button
+          ref={toggleRef}
           className="menu-toggle"
           type="button"
           aria-expanded={open}
@@ -43,5 +58,7 @@ export function Header() {
         </nav>
       </div>
     </header>
+    <div id="conteudo" tabIndex={-1} />
+    </>
   );
 }

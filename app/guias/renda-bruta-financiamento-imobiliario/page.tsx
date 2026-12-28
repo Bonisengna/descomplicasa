@@ -4,7 +4,7 @@ import styles from "../inadimplencia-financiamento-imobiliario/article.module.cs
 
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/renda-bruta-financiamento-imobiliario" },
-  title: "Renda bruta no financiamento imobiliário: por que o banco usa? | Descomplicasa",
+  title: "Renda bruta no financiamento imobiliário: por que o banco usa?",
   description:
     "Entenda por que os bancos consideram a renda bruta no financiamento imobiliário, onde esse critério faz sentido e por que ele não basta para saber se a parcela cabe no orçamento.",
 };
@@ -43,7 +43,7 @@ export default function GrossIncomeArticle() {
               <span>Leitura de 7 min</span>
             </div>
 
-            <h1>Por que é considerada a renda bruta no financiamento imobiliário? Isso é correto?</h1>
+            <h1 data-titulo data-cota><span data-tinta>Por que é considerada a renda bruta no financiamento imobiliário? Isso é correto?</span></h1>
             <p className={styles.lead}>
               Você recebe um valor no holerite, mas uma parte desaparece antes mesmo de chegar à conta. Ainda assim, quando o banco analisa um financiamento imobiliário, é comum que o comprometimento seja calculado sobre a renda bruta. Parece contraditório — e, dependendo de como esse número é interpretado, pode ser mesmo.
             </p>
@@ -64,7 +64,7 @@ export default function GrossIncomeArticle() {
           <div className={styles.articleBody}>
             <section id="bruta-liquida" className={styles.section}>
               <span className={styles.kicker}>Primeiro, os conceitos</span>
-              <h2>Renda bruta não é o dinheiro que sobra para pagar a prestação</h2>
+              <h2 data-cota><span data-tinta>Renda bruta não é o dinheiro que sobra para pagar a prestação</span></h2>
               <p>
                 <strong>Renda bruta</strong> é o valor recebido antes de descontos como INSS, Imposto de Renda, pensão, consignados e outros abatimentos. <strong>Renda líquida</strong> é o que efetivamente chega à conta depois desses descontos.
               </p>
@@ -75,7 +75,7 @@ export default function GrossIncomeArticle() {
 
             <section id="por-que" className={styles.section}>
               <span className={styles.kicker}>A lógica do banco</span>
-              <h2>Então por que usar a renda bruta?</h2>
+              <h2 data-cota><span data-tinta>Então por que usar a renda bruta?</span></h2>
               <p>Existem razões práticas para isso. A renda bruta funciona como uma base padronizada e verificável. Ela permite comparar perfis diferentes sem depender da estrutura específica de descontos de cada pessoa.</p>
 
               <div className={styles.reasonList}>
@@ -100,7 +100,7 @@ export default function GrossIncomeArticle() {
 
             <section id="trinta" className={styles.section}>
               <span className={styles.kicker}>O número mais repetido</span>
-              <h2>“A parcela pode comprometer até 30% da renda.” Mas 30% de quê?</h2>
+              <h2 data-cota><span data-tinta>“A parcela pode comprometer até 30% da renda.” Mas 30% de quê?</span></h2>
               <p>
                 A CAIXA informa que, em suas linhas de financiamento imobiliário, a parcela pode chegar a até 30% da renda familiar bruta. O Banco Central, por sua vez, informa que cada instituição trabalha com seu próprio percentual de comprometimento e que, em geral, ele não ultrapassa 30% da renda.
               </p>
@@ -123,7 +123,7 @@ export default function GrossIncomeArticle() {
 
             <section id="mcmv" className={styles.section}>
               <span className={styles.kicker}>Minha Casa Minha Vida</span>
-              <h2>No MCMV, renda bruta também define a faixa</h2>
+              <h2 data-cota><span data-tinta>No MCMV, renda bruta também define a faixa</span></h2>
               <p>
                 O Ministério das Cidades classifica as famílias urbanas do Minha Casa Minha Vida pela <strong>renda familiar mensal bruta</strong>. Em 2026, o programa atende famílias com renda de até R$ 13 mil por mês, distribuídas entre Faixa 1, Faixa 2, Faixa 3 e Classe Média.
               </p>
@@ -138,7 +138,7 @@ export default function GrossIncomeArticle() {
 
             <section id="problema" className={styles.section}>
               <span className={styles.kicker}>A limitação</span>
-              <h2>Onde usar apenas a renda bruta pode enganar</h2>
+              <h2 data-cota><span data-tinta>Onde usar apenas a renda bruta pode enganar</span></h2>
               <p>A renda bruta responde à pergunta “quanto essa família ganha antes dos descontos?”. Ela não responde sozinha à pergunta mais importante: “quanto sobra todos os meses para sustentar um financiamento por décadas?”.</p>
 
               <div className={styles.reasonList}>
@@ -163,7 +163,7 @@ export default function GrossIncomeArticle() {
 
             <section className={styles.section}>
               <span className={styles.kicker}>Antes de assinar</span>
-              <h2>Qual renda você deveria usar no seu próprio planejamento?</h2>
+              <h2 data-cota><span data-tinta>Qual renda você deveria usar no seu próprio planejamento?</span></h2>
               <p>Para decidir quanto cabe no seu orçamento, faz mais sentido partir da <strong>renda líquida recorrente</strong> e depois descontar despesas essenciais, outras dívidas e uma margem para imprevistos.</p>
               <p>Não existe um percentual único que seja seguro para todas as famílias. Uma parcela que representa 25% da renda líquida pode ser pesada para alguém com muitas despesas fixas e tranquila para outra pessoa com baixo custo mensal.</p>
 
@@ -175,7 +175,7 @@ export default function GrossIncomeArticle() {
 
             <section id="veredito" className={styles.section}>
               <span className={styles.kicker}>Veredito Descomplicasa</span>
-              <h2>Considerar a renda bruta é correto?</h2>
+              <h2 data-cota><span data-tinta>Considerar a renda bruta é correto?</span></h2>
               <div className={styles.callout}>
                 <strong>Sim como ponto de partida. Não como resposta final.</strong>
                 <p>Para o banco e para programas como o MCMV, a renda bruta é uma referência objetiva, comparável e fácil de comprovar. Como critério de enquadramento e primeira etapa da análise, ela faz sentido.</p>

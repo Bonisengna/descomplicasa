@@ -240,7 +240,7 @@ export default function PrivacyPolicyPage() {
         <div className={`container ${styles.heroInner}`}>
           <div>
             <span className={styles.kicker}>Privacidade e transparência</span>
-            <h1>Política de Privacidade</h1>
+            <h1 data-titulo data-cota><span data-tinta>Política de Privacidade</span></h1>
             <p>
               Como a DescompliCAZA trata dados no site, nos canais de contato e em suas automações
               internas.

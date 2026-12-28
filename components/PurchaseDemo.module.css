@@ -36,6 +36,26 @@
   color: var(--gray);
 }
 
+.row dt i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+
+.share {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin-top: 0.9rem;
+}
+
+.share span {
+  flex-basis: 0;
+  border-radius: 3px;
+}
+
 .costs dd {
   margin: 0;
   font-variant-numeric: tabular-nums;
@@ -85,6 +105,15 @@
   .card[data-reveal="playing"] .character {
     animation: reveal 1ms step-end var(--reveal-at) both;
   }
+
+  .card[data-reveal="playing"] .share {
+    animation: medir 2.4s cubic-bezier(.4, 0, .2, 1) 420ms both;
+  }
+}
+
+@keyframes medir {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @keyframes reveal {
