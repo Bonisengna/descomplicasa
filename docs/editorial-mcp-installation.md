@@ -4,7 +4,7 @@
 
 A credencial dedicada criada pelo usuário foi confirmada e vinculada aos publicadores do principal e da retomada. O segredo não foi lido, copiado para parâmetros ou incluído nos exports. As travas de publicação permanecem false.
 
-Diagnóstico manual: https://n8n.caza85imoveis.com.br/workflow/gGhikk6DLvbFZE9s . A execução 1580 enviou somente `{}`, sem artigo, com e sem credencial, sem seguir redirecionamentos. Ambas as chamadas a `/api/editorial/publish` retornaram 404. Portanto, o vínculo da credencial está confirmado, mas o token ainda não foi validado pela API. A rota precisa ser implantada/disponibilizada antes do teste de autenticação. Nenhum artigo foi enviado nesse diagnóstico.
+Diagnóstico manual: https://n8n.devpampa.com.br/workflow/gGhikk6DLvbFZE9s . A execução 1580 enviou somente `{}`, sem artigo, com e sem credencial, sem seguir redirecionamentos. Ambas as chamadas a `/api/editorial/publish` retornaram 404. Portanto, o vínculo da credencial está confirmado, mas o token ainda não foi validado pela API. A rota precisa ser implantada/disponibilizada antes do teste de autenticação. Nenhum artigo foi enviado nesse diagnóstico.
 
 Os checks de CI anteriores falharam por dois motivos: o compilador Next.js incluiu templates SDK operacionais de `automation/`, e a fixture de aprovação do teste legado não incluía chat e origem Telegram exigidos pelo validador. O escopo TypeScript agora separa os templates operacionais da aplicação; a fixture passou a incluir esses campos e casos negativos correspondentes. Não houve remoção das verificações de aprovação. A validação local concluiu 31 testes e TypeScript sem erros. A nova rodada CI será a evidência necessária antes de integrar e implantar.
 
@@ -28,16 +28,16 @@ Uma nova execução concluiu produção, revisão final e envio do HTML com foto
 
 Os botões são Publicar e Rejeitar, restritos ao aprovador configurado. A mensagem esclarece que esta homologação registra a aprovação editorial e que o envio ao site permanece bloqueado até concluir a integração. Nenhum artigo foi publicado.
 
-O fluxo de retomada também foi criado como rascunho: https://n8n.caza85imoveis.com.br/workflow/fss86c86EW4r8dsg . Seus 21 nós e SDK foram validados pelo MCP, mas a retomada não foi executada nem homologada com publicação real. As evidências anteriores de 31 testes locais não equivalem à homologação do site.
+O fluxo de retomada também foi criado como rascunho: https://n8n.devpampa.com.br/workflow/fss86c86EW4r8dsg . Seus 21 nós e SDK foram validados pelo MCP, mas a retomada não foi executada nem homologada com publicação real. As evidências anteriores de 31 testes locais não equivalem à homologação do site.
 
 
 Registro em 18/11/2026, America/Sao_Paulo. A melhoria está no [PR #4](https://github.com/Bonisengna/descomplicasa/pull/4), branch `feat/editorial-telegram-aprovacao`, acompanhada pela [issue #3](https://github.com/Bonisengna/descomplicasa/issues/3).
 
 | Fluxo | URL | Estado observado |
 | --- | --- | --- |
-| Principal editorial | [Abrir](https://n8n.caza85imoveis.com.br/workflow/iIRd9OrcO7s2J8VY) | Rascunho inativo; publicação bloqueada |
-| Erros e alertas | [Abrir](https://n8n.caza85imoveis.com.br/workflow/cMbL8bmUMfMxkefu) | Rascunho inativo |
-| Diagnóstico de integrações | [Abrir](https://n8n.caza85imoveis.com.br/workflow/J6PlNTfOwDsV3HSa) | Teste manual |
+| Principal editorial | [Abrir](https://n8n.devpampa.com.br/workflow/iIRd9OrcO7s2J8VY) | Rascunho inativo; publicação bloqueada |
+| Erros e alertas | [Abrir](https://n8n.devpampa.com.br/workflow/cMbL8bmUMfMxkefu) | Rascunho inativo |
+| Diagnóstico de integrações | [Abrir](https://n8n.devpampa.com.br/workflow/J6PlNTfOwDsV3HSa) | Teste manual |
 
 ## Configuração real e snapshots
 

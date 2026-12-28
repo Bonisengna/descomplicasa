@@ -24,7 +24,7 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://descomplicaza.caza85imoveis.com.br/api/editorial/publish",
+        "url": "https://descomplicaza.devpampa.com.br/api/editorial/publish",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "{}",
@@ -57,7 +57,7 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "https://descomplicaza.caza85imoveis.com.br/api/editorial/publish",
+        "url": "https://descomplicaza.devpampa.com.br/api/editorial/publish",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "{}",

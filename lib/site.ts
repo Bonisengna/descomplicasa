@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://descomplicaza.caza85imoveis.com.br";
+const DEFAULT_SITE_URL = "https://descomplicaza.devpampa.com.br";
 
 function normalizeSiteUrl(value: string): string {
   const url = new URL(value);
