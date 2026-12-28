@@ -50,7 +50,7 @@ jobs:
       - name: Build the standalone application
         env:
           NEXT_TELEMETRY_DISABLED: "1"
-          SITE_URL: ${{ vars.SITE_URL || 'https://descomplicaza.caza85imoveis.com.br' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://descomplicaza.devpampa.com.br' }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: npm run build
 
@@ -180,7 +180,7 @@ jobs:
       - name: Verify the public revision
         env:
           RELEASE_ID: ${{ inputs.release_revision || github.sha }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://descomplicaza.caza85imoveis.com.br' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://descomplicaza.devpampa.com.br' }}
         run: |
           set -euo pipefail
           deadline=$((SECONDS + 120))

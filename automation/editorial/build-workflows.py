@@ -54,7 +54,7 @@ config = add("CONFIGURACAO", "set", {"assignments": {"assignments": [
     {"id": "sheet", "name": "spreadsheetId", "type": "string", "value": "1AFDD8HpBYZi8d9BzW7KSxzddDtW0u7G2DxeeGHv2tAQ"},
     {"id": "chat", "name": "chatId", "type": "string", "value": "CONFIGURAR_CHAT_PRIVADO"},
     {"id": "user", "name": "telegramUserId", "type": "string", "value": "CONFIGURAR_ID_BRUNO"},
-    {"id": "site", "name": "publishBaseUrl", "type": "string", "value": "https://descomplicaza.caza85imoveis.com.br"},
+    {"id": "site", "name": "publishBaseUrl", "type": "string", "value": "https://descomplicaza.devpampa.com.br"},
     {"id": "review", "name": "telegramSchemaVerified", "type": "boolean", "value": False},
     {"id": "source", "name": "allowedSourceHosts", "type": "string", "value": "www.moneytimes.com.br,moneytimes.com.br"},
 ]}, "options": {}}, 3.4)

@@ -86,7 +86,7 @@ Depois do primeiro teste manual, instale o receptor de eventos. Qualquer falha n
 1. No Termux com o bootstrap anterior instalado, execute `sh ops/bootstrap-deploy-signal.sh <IP-privado-do-Moto-G30>`. O script instala o serviço `descomplicaza-signal`, testa a resposta na rede privada e desativa o buscador periódico.
 2. No ambiente `production` do GitHub, configure `TS_OAUTH_CLIENT_ID` e `TS_AUDIENCE` como variáveis, e `DEPLOY_SIGNAL_HOST` e `DEPLOY_SIGNAL_TOKEN` como secrets. O token gerado no telefone fica em `/usr/local/lib/descomplicaza-deploy/deploy-signal.token`, com permissões locais restritas.
 3. Na política do Tailscale, permita ao `tag:ci` chegar à porta TCP 8787 do Moto G30. O receptor vincula o socket ao IP privado e aceita apenas o SHA exato da release atual. Mantenha a porta fora do proxy público.
-4. Faça um push em `main`. O job `deliver` deve terminar com o mesmo SHA no [endpoint público de saúde](https://descomplicaza.caza85imoveis.com.br/api/health).
+4. Faça um push em `main`. O job `deliver` deve terminar com o mesmo SHA no [endpoint público de saúde](https://descomplicaza.devpampa.com.br/api/health).
 
 Para acompanhar o telefone, use `tail -n 40 "$PREFIX/var/log/descomplicaza-signal/current"` no Termux. Se o telefone estiver offline, aguarde a reconexão e repita a entrega com o SHA completo da release atual:
 
