@@ -42,12 +42,6 @@
 .rates dd { display: flex; align-items: center; gap: 10px; margin: 0; padding-right: 62px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .rates i { flex: none; height: 24px; border-radius: 0 4px 4px 0; background: var(--chart-juros); }
 
-.levers { display: grid; gap: 18px; margin: 24px 0 0; }
-.levers dt { color: #45504b; font-size: 14px; }
-.levers dd { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; padding-right: 112px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.levers dd span { flex: none; white-space: nowrap; }
-.levers i { flex: none; min-width: 3px; height: 24px; border-radius: 0 4px 4px 0; background: var(--chart-amortizacao); transition: width .5s var(--ease-assentar); }
-
 .readout { display: flex; flex-wrap: wrap; gap: 10px 28px; min-height: 48px; margin: 16px 0 20px; }
 .readout dt, .legend dt { display: flex; align-items: center; gap: 7px; color: var(--gray); font-size: 13px; }
 .readout dd { margin: 3px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
@@ -114,7 +108,7 @@
   [data-state="drawn"] .lines { clip-path: inset(-5% -5% -5% 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bars i, .whole span, .levers i { transition: none; }
+  .bars i, .whole span { transition: none; }
 }
 @media (max-width: 900px) {
   .panels, .totals { grid-template-columns: minmax(0, 1fr); }
