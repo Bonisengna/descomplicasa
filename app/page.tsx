@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const calculators = [
-  { title: "Quanto posso comprar", text: "Comece pela sua renda e veja até que preço de imóvel procurar.", href: "/calculadoras/quanto-posso-comprar" },
+  { title: "Quanto posso comprar", text: "Escolha o imóvel e veja a renda e a entrada necessárias. Ou informe a renda e descubra até que valor procurar.", href: "/calculadoras/quanto-posso-comprar" },
   { title: "Financiamento", text: "Descubra quanto pode financiar e tenha uma noção das parcelas.", href: "/calculadoras/financiamento" },
   { title: "Amortização", text: "Simule um aporte único e veja quanto pode reduzir em prazo, parcela e juros.", href: "/calculadoras/amortizacao" },
   { title: "Faixa MCMV", text: "Descubra em qual faixa do Minha Casa Minha Vida sua renda familiar se enquadra.", href: "/calculadoras/faixa-minha-casa-minha-vida" },

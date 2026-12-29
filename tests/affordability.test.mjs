@@ -1,50 +1,43 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { affordabilityLevers, simulateAffordability } from "../lib/finance/affordability.ts";
+import { affordableValue, purchaseNeeds } from "../lib/finance/affordability.ts";
 import { simulateFinancing } from "../lib/finance/amortization.ts";
 import { purchaseHash, readPurchaseHash } from "../lib/finance/handoff.ts";
 
-const example = { income: 8000, debts: 0, fees: 0, downPayment: 60000, commitment: 30, maxFinanced: 80, years: 30, annualRate: 10, system: "sac" };
+const novo = { downShare: 20, years: 35, annualRate: 12, system: "sac" };
+const usado = { ...novo, downShare: 30 };
 const near = (actual, expected, tolerance = 0.01) =>
   assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} != ${expected}`);
 
-test("a calculadora de financiamento devolve a parcela que originou o limite", () => {
-  for (const system of ["sac", "price"]) for (const annualRate of [0, 10, 30]) {
-    const { byIncome } = simulateAffordability({ ...example, system, annualRate });
-    near(simulateFinancing({ propertyValue: byIncome, downPayment: 0, years: 30, annualRate, rateType: "efetiva", system }).firstPayment, 2400);
+test("a primeira parcela é a mesma da calculadora de financiamento", () => {
+  for (const system of ["sac", "price"]) for (const annualRate of [0, 12, 30]) {
+    const { downPayment, firstPayment } = purchaseNeeds(300000, { ...novo, system, annualRate });
+    near(simulateFinancing({ propertyValue: 300000, downPayment, years: 35, annualRate, rateType: "efetiva", system }).firstPayment, firstPayment);
   }
 });
 
-test("o preço é limitado pela renda ou pela entrada, o que for menor", () => {
-  const sac = simulateAffordability(example);
-  assert.equal(sac.limitedBy, "renda");
-  near(sac.propertyValue, 283216, 1);
-  const price = simulateAffordability({ ...example, system: "price" });
-  assert.equal(price.limitedBy, "entrada");
-  near(price.propertyValue, 300000);
-  near(simulateAffordability({ ...example, system: "price", downPayment: 60000 + price.missingDownPayment }).principal, price.byIncome);
+test("a entrada muda entre imóvel novo e usado", () => {
+  assert.equal(purchaseNeeds(300000, novo).downPayment, 60000);
+  assert.equal(purchaseNeeds(300000, usado).downPayment, 90000);
+  assert.equal(purchaseNeeds(300000, novo).incomeNeeded, 9496);
+  assert.equal(purchaseNeeds(300000, usado).incomeNeeded, 8309);
 });
 
-test("dívidas e seguros reduzem o limite da parcela", () => {
-  assert.equal(simulateAffordability({ ...example, debts: 400 }).paymentLimit, 2000);
-  near(simulateAffordability({ ...example, debts: 400 }).principal, simulateAffordability({ ...example, fees: 400 }).principal);
-  assert.equal(simulateAffordability({ ...example, debts: 9000 }).propertyValue, 60000);
+test("a renda define o maior imóvel, em milhares", () => {
+  assert.equal(affordableValue(5000, novo), 157000);
+  assert.equal(affordableValue(5000, { ...novo, system: "price" }), 193000);
+  assert.equal(affordableValue(5000, usado), 180000);
+  assert.equal(affordableValue(0, novo), 0);
+  assert.equal(purchaseNeeds(0, novo).incomeNeeded, 0);
 });
 
-test("sem entrada só há compra se o banco financiar 100%", () => {
-  assert.equal(simulateAffordability({ ...example, downPayment: 0 }).propertyValue, 0);
-  near(simulateAffordability({ ...example, downPayment: 0, maxFinanced: 100 }).propertyValue, 223216, 1);
-});
-
-test("o ganho de cada mudança respeita o que está limitando a compra", () => {
-  const gain = (input, label) => affordabilityLevers(input).find((lever) => lever.label.includes(label))?.gain;
-  near(gain(example, "entrada"), 10000);
-  assert.ok(gain(example, "renda") > 0);
-  const price = { ...example, system: "price" };
-  near(gain(price, "entrada"), 50000);
-  near(gain(price, "renda"), 0);
-  assert.equal(gain(example, "Quitar"), undefined);
-  assert.equal(gain({ ...example, years: 35 }, "prazo"), undefined);
+test("o valor sugerido cabe na renda e mais mil reais já não cabem", () => {
+  for (const system of ["sac", "price"]) for (const downShare of [0, 20, 30, 90]) for (const annualRate of [0, 8, 12]) for (const income of [1518, 5000, 9496, 40000]) {
+    const terms = { ...novo, system, downShare, annualRate };
+    const value = affordableValue(income, terms);
+    assert.ok(purchaseNeeds(value, terms).incomeNeeded <= income);
+    assert.ok(purchaseNeeds(value + 1000, terms).incomeNeeded >= income);
+  }
 });
 
 test("os valores chegam iguais à outra calculadora e links inválidos são ignorados", () => {
