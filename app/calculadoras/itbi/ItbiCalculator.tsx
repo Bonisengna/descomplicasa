@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { NumberField } from "@/components/NumberField";
 import { firstUfmYear, portoAlegreItbi, yearInBrazil } from "@/lib/finance/itbi";
+import { readPurchaseHash } from "@/lib/finance/handoff";
 import styles from "./itbi.module.css";
 
 type City =
@@ -45,6 +46,14 @@ export function ItbiCalculator() {
   const [financed, setFinanced] = useState(240000);
   const [fgts, setFgts] = useState(0);
   const [manualRate, setManualRate] = useState(2);
+
+  // Valores trazidos da calculadora "Quanto posso comprar".
+  useEffect(() => {
+    const purchase = readPurchaseHash(window.location.hash);
+    if (!purchase) return;
+    setBaseValue(purchase.propertyValue);
+    setFinanced(purchase.propertyValue - purchase.downPayment);
+  }, []);
 
   const result = useMemo<Result>(() => {
     const base = Math.max(baseValue, 0);

@@ -12,6 +12,7 @@ const publicRoutes = [
   "/calculadoras/faixa-minha-casa-minha-vida",
   "/calculadoras/financiamento",
   "/calculadoras/itbi",
+  "/calculadoras/quanto-posso-comprar",
   "/checklists/documentos-mcmv",
   "/guias/como-juntar-entrada-imovel",
   "/guias/escritura",
