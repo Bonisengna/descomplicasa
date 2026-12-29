@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FinancingCharts } from "@/components/charts/FinancingCharts";
 import { simulateFinancing } from "@/lib/finance/amortization";
 import type { RateType, SystemType } from "@/lib/finance/amortization";
+import { readPurchaseHash } from "@/lib/finance/handoff";
 import { NumberField } from "@/components/NumberField";
 import styles from "./financiamento.module.css";
 import tableStyles from "./amortization-table.module.css";
@@ -25,6 +26,17 @@ export function FinancingCalculator() {
   const [system, setSystem] = useState<SystemType>("sac");
   const [schedulePage, setSchedulePage] = useState(0);
   const [allColumns, setAllColumns] = useState(false);
+
+  // Valores trazidos da calculadora "Quanto posso comprar".
+  useEffect(() => {
+    const purchase = readPurchaseHash(window.location.hash);
+    if (!purchase) return;
+    setPropertyValue(purchase.propertyValue);
+    setDownPayment(purchase.downPayment);
+    setYears(purchase.years);
+    setAnnualRate(purchase.annualRate);
+    setSystem(purchase.system);
+  }, []);
 
   const { sac, price } = useMemo(() => {
     const input = { propertyValue, downPayment, years, annualRate, rateType };
